@@ -1,0 +1,105 @@
+<ion-content class="login-content">
+  <div class="login-container">
+    <!-- Organization info -->
+    <div class="organization-info">
+      @if (organizationLogo()) {
+        <img [src]="organizationLogo()" alt="Logo" class="org-logo" />
+      } @else {
+        <div class="org-logo-placeholder">
+          <ion-icon name="business-outline"></ion-icon>
+        </div>
+      }
+      <h1 class="org-name">{{ organizationName() }}</h1>
+      <button class="change-org-btn" (click)="changeOrganization()">
+        Cambiar organización
+      </button>
+    </div>
+
+    <!-- Login Card -->
+    <ion-card class="login-card">
+      <ion-card-header>
+        <ion-card-title>Iniciar sesión</ion-card-title>
+        <ion-card-subtitle>
+          Ingresa tus credenciales para continuar
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <!-- Email -->
+          <ion-item lines="none" class="form-item">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            <ion-input
+              formControlName="email"
+              type="email"
+              label="Correo electrónico"
+              labelPlacement="floating"
+              placeholder="correo@ejemplo.com"
+              autocomplete="email"
+              [clearInput]="true"
+            ></ion-input>
+          </ion-item>
+          @if (getFieldError('email')) {
+            <ion-text color="danger" class="error-text">
+              {{ getFieldError('email') }}
+            </ion-text>
+          }
+
+          <!-- Password -->
+          <ion-item lines="none" class="form-item">
+            <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+            <ion-input
+              formControlName="password"
+              type="password"
+              label="Contraseña"
+              labelPlacement="floating"
+              placeholder="••••••••"
+              autocomplete="current-password"
+            >
+              <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+            </ion-input>
+          </ion-item>
+          @if (getFieldError('password')) {
+            <ion-text color="danger" class="error-text">
+              {{ getFieldError('password') }}
+            </ion-text>
+          }
+
+          <!-- Error message -->
+          @if (errorMessage()) {
+            <div class="message-container error">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span>{{ errorMessage() }}</span>
+            </div>
+          }
+
+          <!-- Submit button -->
+          <ion-button
+            type="submit"
+            expand="block"
+            class="login-button"
+            [disabled]="isLoading() || form.invalid"
+          >
+            @if (isLoading()) {
+              <ion-spinner name="crescent"></ion-spinner>
+              <span>Iniciando sesión...</span>
+            } @else {
+              <ion-icon name="log-in-outline" slot="start"></ion-icon>
+              <span>Iniciar sesión</span>
+            }
+          </ion-button>
+        </form>
+
+        <!-- Forgot password link -->
+        <div class="forgot-password">
+          <a href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>Powered by <strong>PYMES360</strong></p>
+    </div>
+  </div>
+</ion-content>

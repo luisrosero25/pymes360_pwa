@@ -1,0 +1,254 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/sales"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva Venta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Sección Cliente -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="person"></ion-icon>
+        Cliente
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @if (selectedCustomer()) {
+        <div class="selected-customer">
+          <div class="customer-info">
+            <strong>{{ selectedCustomer()?.full_name }}</strong>
+            @if (selectedCustomer()?.phone) {
+              <span>{{ selectedCustomer()?.phone }}</span>
+            }
+          </div>
+          <ion-button fill="clear" size="small" color="danger" (click)="clearCustomer()">
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      } @else {
+        <ion-button expand="block" fill="outline" (click)="openCustomerModal()">
+          <ion-icon name="search" slot="start"></ion-icon>
+          Buscar Cliente
+        </ion-button>
+
+        <div class="quick-customer">
+          <ion-item>
+            <ion-label position="floating">Nombre del cliente</ion-label>
+            <ion-input
+              [value]="customerName()"
+              (ionInput)="customerName.set($any($event).detail.value || '')"
+              placeholder="Nombre rápido"
+            ></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Teléfono (opcional)</ion-label>
+            <ion-input
+              [value]="customerPhone()"
+              (ionInput)="customerPhone.set($any($event).detail.value || '')"
+              type="tel"
+            ></ion-input>
+          </ion-item>
+        </div>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Carrito de productos -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="cart"></ion-icon>
+        Productos/Servicios
+        @if (cartItemCount() > 0) {
+          <ion-badge color="primary">{{ cartItemCount() }}</ion-badge>
+        }
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @if (cartItems().length === 0) {
+        <div class="empty-cart">
+          <p>No hay productos agregados</p>
+        </div>
+      }
+
+      <ion-list lines="full" class="cart-list">
+        @for (item of cartItems(); track item.product_id; let i = $index) {
+          <ion-item>
+            <ion-label>
+              <h3>{{ item.name }}</h3>
+              <div class="item-price-input">
+                <span>$</span>
+                <ion-input
+                  type="number"
+                  [value]="item.unit_price"
+                  (ionChange)="updatePrice(i, $event)"
+                  class="price-input"
+                ></ion-input>
+              </div>
+            </ion-label>
+            <div slot="end" class="item-actions">
+              <div class="quantity-control">
+                <ion-button fill="clear" size="small" (click)="decrementQuantity(i)">
+                  <ion-icon name="remove" slot="icon-only"></ion-icon>
+                </ion-button>
+                <span class="quantity">{{ item.quantity }}</span>
+                <ion-button fill="clear" size="small" (click)="incrementQuantity(i)">
+                  <ion-icon name="add" slot="icon-only"></ion-icon>
+                </ion-button>
+              </div>
+              <ion-button fill="clear" color="danger" size="small" (click)="removeItem(i)">
+                <ion-icon name="trash" slot="icon-only"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-item>
+        }
+      </ion-list>
+
+      <ion-button expand="block" fill="outline" (click)="openProductModal()">
+        <ion-icon name="add" slot="start"></ion-icon>
+        Agregar Producto
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Método de pago -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Método de Pago</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-select
+        [value]="paymentMethod()"
+        (ionChange)="paymentMethod.set($any($event).detail.value)"
+        interface="action-sheet"
+        placeholder="Seleccionar método"
+      >
+        @for (method of paymentMethods; track method) {
+          <ion-select-option [value]="method">
+            {{ paymentMethodLabels[method] }}
+          </ion-select-option>
+        }
+      </ion-select>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Notas -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Notas (opcional)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-textarea
+        [value]="notes()"
+        (ionInput)="notes.set($any($event).detail.value || '')"
+        placeholder="Observaciones de la venta..."
+        rows="2"
+      ></ion-textarea>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Espacio para el footer -->
+  <div style="height: 120px;"></div>
+</ion-content>
+
+<!-- Footer con total y botón -->
+<ion-footer>
+  <div class="footer-content">
+    <div class="total-section">
+      <span class="total-label">Total</span>
+      <span class="total-amount">{{ formatCurrency(cartTotal()) }}</span>
+    </div>
+    <ion-button
+      expand="block"
+      [disabled]="!canSubmit()"
+      (click)="createSale()"
+    >
+      <ion-icon name="checkmark" slot="start"></ion-icon>
+      Registrar Venta
+    </ion-button>
+  </div>
+</ion-footer>
+
+<!-- Modal Productos -->
+<ion-modal [isOpen]="showProductModal()" (didDismiss)="showProductModal.set(false)">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Seleccionar Producto</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="showProductModal.set(false)">
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+      <ion-toolbar>
+        <ion-searchbar
+          placeholder="Buscar producto..."
+          [value]="productSearchText()"
+          (ionInput)="productSearchText.set($any($event).detail.value || '')"
+        ></ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        @for (product of filteredProducts(); track product.id) {
+          <ion-item button (click)="addProduct(product)">
+            <ion-icon name="pricetag" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h2>{{ product.name }}</h2>
+              <p>{{ product.code }} - {{ product.product_type_display }}</p>
+            </ion-label>
+            <ion-note slot="end">
+              @if (product.price) {
+                {{ formatCurrency(+product.price) }}
+              }
+            </ion-note>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-modal>
+
+<!-- Modal Clientes -->
+<ion-modal [isOpen]="showCustomerModal()" (didDismiss)="showCustomerModal.set(false)">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Seleccionar Cliente</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="showCustomerModal.set(false)">
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+      <ion-toolbar>
+        <ion-searchbar
+          placeholder="Buscar cliente..."
+          [value]="customerSearchText()"
+          (ionInput)="customerSearchText.set($any($event).detail.value || '')"
+        ></ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        @for (customer of filteredCustomers(); track customer.id) {
+          <ion-item button (click)="selectCustomer(customer)">
+            <ion-icon name="person" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h2>{{ customer.full_name }}</h2>
+              <p>{{ customer.phone || 'Sin teléfono' }}</p>
+            </ion-label>
+            <ion-note slot="end">
+              <ion-badge color="medium">{{ customer.visit_count }} visitas</ion-badge>
+            </ion-note>
+          </ion-item>
+        }
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-modal>

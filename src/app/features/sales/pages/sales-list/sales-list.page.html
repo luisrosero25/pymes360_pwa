@@ -1,0 +1,146 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Ventas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showFilters.set(!showFilters())">
+        <ion-icon name="funnel" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <!-- Barra de búsqueda -->
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar por código, cliente..."
+      [value]="searchText()"
+      (ionInput)="onSearch($event)"
+      debounce="500"
+    ></ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Filtros expandibles -->
+  @if (showFilters()) {
+    <ion-toolbar class="filter-toolbar">
+      <div class="filters-container">
+        <ion-select
+          placeholder="Método de pago"
+          [value]="selectedPaymentMethod()"
+          (ionChange)="onPaymentMethodChange($event)"
+          interface="action-sheet"
+        >
+          <ion-select-option value="">Todos</ion-select-option>
+          @for (method of paymentMethods; track method) {
+            <ion-select-option [value]="method">
+              {{ paymentMethodLabels[method] }}
+            </ion-select-option>
+          }
+        </ion-select>
+
+        <ion-button fill="clear" size="small" (click)="clearFilters()">
+          <ion-icon name="close" slot="start"></ion-icon>
+          Limpiar
+        </ion-button>
+      </div>
+    </ion-toolbar>
+  }
+</ion-header>
+
+<ion-content>
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Resumen del día -->
+  <div class="summary-card">
+    <div class="summary-content">
+      <span class="summary-label">Total del día</span>
+      <span class="summary-amount">{{ formatCurrency(todayTotal().toString()) }}</span>
+    </div>
+    <div class="summary-count">
+      <ion-badge color="primary">{{ sales().length }} ventas</ion-badge>
+    </div>
+  </div>
+
+  <!-- Loading skeleton -->
+  @if (isLoading()) {
+    <ion-list>
+      @for (i of [1, 2, 3, 4, 5]; track i) {
+        <ion-item>
+          <ion-label>
+            <h2><ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text></h2>
+            <p><ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text></p>
+          </ion-label>
+          <ion-note slot="end">
+            <ion-skeleton-text [animated]="true" style="width: 80px"></ion-skeleton-text>
+          </ion-note>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  <!-- Lista de ventas -->
+  @if (!isLoading()) {
+    @if (sales().length === 0) {
+      <div class="empty-state">
+        <ion-icon name="cart-outline" size="large"></ion-icon>
+        <h2>No hay ventas</h2>
+        <p>No se encontraron ventas con los filtros aplicados</p>
+        <ion-button fill="outline" (click)="createSale()">
+          <ion-icon name="add" slot="start"></ion-icon>
+          Registrar Venta
+        </ion-button>
+      </div>
+    } @else {
+      <ion-list>
+        @for (sale of sales(); track sale.id) {
+          <ion-item-sliding>
+            <ion-item button (click)="viewSale(sale)" detail>
+              <div class="payment-icon" slot="start">
+                <ion-icon 
+                  [name]="getPaymentIcon(sale.payment_method)" 
+                  [color]="getPaymentColor(sale.payment_method)"
+                ></ion-icon>
+              </div>
+              <ion-label>
+                <h2>{{ sale.code }}</h2>
+                <p>
+                  <ion-icon name="person-outline" size="small"></ion-icon>
+                  {{ sale.customer_name || 'Sin cliente' }}
+                </p>
+                <p class="sale-time">
+                  {{ sale.sale_time | slice:0:5 }} - {{ sale.seller_name }}
+                </p>
+              </ion-label>
+              <div slot="end" class="sale-amount">
+                <span class="amount">{{ formatCurrency(sale.amount) }}</span>
+                <ion-chip [color]="getPaymentColor(sale.payment_method)" size="small">
+                  {{ sale.payment_method_display }}
+                </ion-chip>
+              </div>
+            </ion-item>
+
+            <ion-item-options side="end">
+              <ion-item-option color="primary" (click)="viewSale(sale)">
+                <ion-icon name="eye" slot="icon-only"></ion-icon>
+              </ion-item-option>
+              <ion-item-option color="danger" (click)="deleteSale(sale)">
+                <ion-icon name="trash" slot="icon-only"></ion-icon>
+              </ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        }
+      </ion-list>
+    }
+  }
+
+  <!-- FAB para nueva venta -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="createSale()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

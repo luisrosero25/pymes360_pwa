@@ -1,0 +1,163 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Dashboard de Ventas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading skeleton -->
+  @if (isLoading()) {
+    <div class="ion-padding">
+      <ion-grid>
+        <ion-row>
+          @for (i of [1, 2, 3, 4]; track i) {
+            <ion-col size="6">
+              <ion-card>
+                <ion-card-content>
+                  <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+                  <ion-skeleton-text [animated]="true" style="width: 80%; height: 24px"></ion-skeleton-text>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          }
+        </ion-row>
+      </ion-grid>
+    </div>
+  }
+
+  <!-- Contenido -->
+  @if (!isLoading()) {
+    <!-- Stats Cards -->
+    @if (statsToday(); as stats) {
+      <ion-grid class="stats-grid">
+        <ion-row>
+          <ion-col size="6">
+            <ion-card class="stat-card primary">
+              <ion-card-content>
+                <div class="stat-icon">
+                  <ion-icon name="cart"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ stats.total_sales }}</span>
+                  <span class="stat-label">Ventas</span>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="6">
+            <ion-card class="stat-card success">
+              <ion-card-content>
+                <div class="stat-icon">
+                  <ion-icon name="cash"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ formatCompact(stats.total_amount) }}</span>
+                  <span class="stat-label">Total</span>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col size="6">
+            <ion-card class="stat-card warning">
+              <ion-card-content>
+                <div class="stat-icon">
+                  <ion-icon name="trending-up"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ formatCompact(stats.total_margin) }}</span>
+                  <span class="stat-label">Margen</span>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+          <ion-col size="6">
+            <ion-card class="stat-card tertiary">
+              <ion-card-content>
+                <div class="stat-icon">
+                  <ion-icon name="analytics"></ion-icon>
+                </div>
+                <div class="stat-info">
+                  <span class="stat-value">{{ formatCompact(getAverageTicket(stats)) }}</span>
+                  <span class="stat-label">Ticket Prom.</span>
+                </div>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    }
+
+    <!-- Top Productos -->
+    @if (topProducts().length > 0) {
+      <ion-card class="section-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="pricetag"></ion-icon>
+            Top Productos del Día
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-list lines="full">
+            @for (product of topProducts(); track product.product_id; let i = $index) {
+              <ion-item>
+                <ion-badge slot="start" color="primary">{{ i + 1 }}</ion-badge>
+                <ion-label>
+                  <h3>{{ product.product_name }}</h3>
+                  <p>{{ product.times_sold }} vendidos</p>
+                </ion-label>
+                <ion-note slot="end">
+                  {{ formatCurrency(product.total_amount) }}
+                </ion-note>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Ventas por Vendedor -->
+    @if (statsBySeller().length > 0) {
+      <ion-card class="section-card">
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="people"></ion-icon>
+            Ventas por Vendedor
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-list lines="full">
+            @for (seller of statsBySeller(); track seller.seller__id) {
+              <ion-item>
+                <ion-label>
+                  <h3>{{ seller.seller__first_name || seller.seller__username }}</h3>
+                  <p>{{ seller.total_sales }} ventas</p>
+                </ion-label>
+                <div slot="end" class="seller-stats">
+                  <span class="amount">{{ formatCurrency(seller.total_amount) }}</span>
+                </div>
+              </ion-item>
+            }
+          </ion-list>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Botón ver todas las ventas -->
+    <div class="ion-padding">
+      <ion-button expand="block" (click)="goToSales()">
+        <ion-icon name="cart" slot="start"></ion-icon>
+        Ver Todas las Ventas
+      </ion-button>
+    </div>
+  }
+</ion-content>

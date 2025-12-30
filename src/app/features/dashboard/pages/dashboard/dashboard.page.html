@@ -1,0 +1,100 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    
+    <ion-title>{{ organizationName() }}</ion-title>
+    
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="dashboard-content">
+  <!-- Welcome Section -->
+  <div class="welcome-section">
+    <div class="welcome-bg"></div>
+    <div class="welcome-content">
+      <ion-avatar class="user-avatar">
+        @if (organizationLogo()) {
+          <img [src]="organizationLogo()" alt="Logo" />
+        } @else {
+          <ion-icon name="person-circle-outline"></ion-icon>
+        }
+      </ion-avatar>
+      <div class="welcome-text">
+        <h2>¡Hola, {{ userName() }}!</h2>
+        <ion-chip [color]="'light'" class="role-chip">
+          <ion-label>{{ getRoleLabel(userRole()) }}</ion-label>
+        </ion-chip>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats (Placeholder) -->
+  <div class="stats-container">
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6">
+          <div class="stat-card">
+            <div class="stat-icon primary">
+              <ion-icon name="cart-outline"></ion-icon>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">$0</span>
+              <span class="stat-label">Ventas hoy</span>
+            </div>
+          </div>
+        </ion-col>
+        <ion-col size="6">
+          <div class="stat-card">
+            <div class="stat-icon success">
+              <ion-icon name="people-outline"></ion-icon>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">0</span>
+              <span class="stat-label">Clientes</span>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Modules Grid -->
+  <div class="modules-section">
+    <h3 class="section-title">Módulos</h3>
+    <ion-grid>
+      <ion-row>
+        @for (module of modules; track module.route) {
+          <ion-col size="6" sizeMd="4">
+            <ion-card 
+              class="module-card" 
+              button 
+              (click)="navigateTo(module.route)"
+            >
+              <ion-card-content>
+                <div class="module-icon" [attr.data-color]="module.color">
+                  <ion-icon [name]="module.icon"></ion-icon>
+                </div>
+                <ion-card-title>{{ module.title }}</ion-card-title>
+                <p class="module-description">{{ module.description }}</p>
+              </ion-card-content>
+            </ion-card>
+          </ion-col>
+        }
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Empty State Message -->
+  <div class="empty-state">
+    <ion-icon name="stats-chart-outline"></ion-icon>
+    <h4>Dashboard en construcción</h4>
+    <p>Próximamente verás aquí tus métricas y estadísticas principales.</p>
+  </div>
+</ion-content>

@@ -1,0 +1,8 @@
+{
+  "/api": {
+    "target": "https://arteybelleza.pymes360.site",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug"
+  }
+}

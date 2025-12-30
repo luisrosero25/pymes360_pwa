@@ -1,0 +1,190 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/sales"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Venta</ion-title>
+    <ion-buttons slot="end">
+      <ion-button color="danger" (click)="deleteSale()">
+        <ion-icon name="trash" slot="icon-only"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Loading -->
+  @if (isLoading()) {
+    <ion-card>
+      <ion-card-header>
+        <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-skeleton-text [animated]="true" style="width: 100%"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="error-state">
+      <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+      <p>{{ error() }}</p>
+      <ion-button fill="outline" (click)="loadSale(sale()?.id!)">
+        Reintentar
+      </ion-button>
+    </div>
+  }
+
+  <!-- Contenido -->
+  @if (sale(); as s) {
+    <!-- Header Card -->
+    <ion-card class="header-card">
+      <ion-card-header>
+        <ion-card-subtitle>
+          <ion-icon name="receipt"></ion-icon>
+          {{ s.code }}
+        </ion-card-subtitle>
+        <ion-card-title class="amount">
+          {{ formatCurrency(s.amount) }}
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="sale-info">
+          <div class="info-row">
+            <ion-icon name="calendar"></ion-icon>
+            <span>{{ s.sale_date }}</span>
+          </div>
+          <div class="info-row">
+            <ion-icon name="time"></ion-icon>
+            <span>{{ s.sale_time | slice:0:5 }}</span>
+          </div>
+        </div>
+        <ion-chip [color]="getPaymentColor(s.payment_method)">
+          <ion-icon [name]="getPaymentIcon(s.payment_method)"></ion-icon>
+          {{ s.payment_method_display }}
+        </ion-chip>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Cliente -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person"></ion-icon>
+          Cliente
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item>
+            <ion-label>
+              <h2>{{ s.customer_name || s.customer_detail?.full_name || 'Sin cliente' }}</h2>
+            </ion-label>
+          </ion-item>
+          @if (s.customer_phone || s.customer_detail?.phone) {
+            <ion-item>
+              <ion-icon name="call" slot="start" color="medium"></ion-icon>
+              <ion-label>{{ s.customer_phone || s.customer_detail?.phone }}</ion-label>
+            </ion-item>
+          }
+          @if (s.customer_email || s.customer_detail?.email) {
+            <ion-item>
+              <ion-icon name="mail" slot="start" color="medium"></ion-icon>
+              <ion-label>{{ s.customer_email || s.customer_detail?.email }}</ion-label>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Vendedor -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person"></ion-icon>
+          Vendedor
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="seller-name">{{ s.seller_name }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Items de la venta -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="pricetag"></ion-icon>
+          Productos/Servicios ({{ s.items.length }})
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content class="items-content">
+        <ion-list lines="full">
+          @for (item of s.items; track item.id) {
+            <ion-item>
+              <ion-label>
+                <h2>{{ item.product_detail?.name || item.description }}</h2>
+                <p>
+                  {{ item.quantity }} x {{ formatCurrency(item.unit_price) }}
+                </p>
+                @if (+item.commission_amount > 0) {
+                  <p class="commission">
+                    Comisión: {{ formatCurrency(item.commission_amount) }} 
+                    ({{ item.commission_percentage }}%)
+                  </p>
+                }
+              </ion-label>
+              <ion-note slot="end" class="item-subtotal">
+                {{ formatCurrency(item.subtotal) }}
+              </ion-note>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Resumen financiero -->
+    <ion-card class="summary-card">
+      <ion-card-header>
+        <ion-card-title>Resumen</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>{{ formatCurrency(s.amount) }}</span>
+        </div>
+        @if (+s.supply_cost_amount > 0) {
+          <div class="summary-row">
+            <span>Costo insumos</span>
+            <span class="negative">-{{ formatCurrency(s.supply_cost_amount) }}</span>
+          </div>
+        }
+        @if (+s.commission_amount > 0) {
+          <div class="summary-row">
+            <span>Comisiones</span>
+            <span class="negative">-{{ formatCurrency(s.commission_amount) }}</span>
+          </div>
+        }
+        <div class="summary-row total">
+          <span>Margen neto</span>
+          <span class="positive">{{ formatCurrency(s.net_margin) }}</span>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Notas -->
+    @if (s.notes) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Notas</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p>{{ s.notes }}</p>
+        </ion-card-content>
+      </ion-card>
+    }
+  }
+</ion-content>

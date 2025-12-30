@@ -1,0 +1,107 @@
+<ion-content class="verify-contract-content">
+  <div class="verify-contract-container">
+    <!-- Logo -->
+    <div class="logo-container">
+      <img src="assets/images/logo.png" alt="PYMES360" class="logo" />
+      <h1 class="app-title">PYMES360</h1>
+      <p class="app-subtitle">Sistema de Gestión Empresarial</p>
+    </div>
+
+    <!-- Card de verificación -->
+    <ion-card class="verify-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="document-text-outline"></ion-icon>
+          Verificar Contrato
+        </ion-card-title>
+        <ion-card-subtitle>
+          Ingresa los datos de tu empresa para continuar
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+          <!-- NIT -->
+          <ion-item lines="none" class="form-item">
+            <ion-icon name="business-outline" slot="start"></ion-icon>
+            <ion-input
+              formControlName="nit"
+              type="text"
+              label="NIT de la empresa"
+              labelPlacement="floating"
+              placeholder="Ej: 900123456"
+              [clearInput]="true"
+            ></ion-input>
+          </ion-item>
+          @if (getFieldError('nit')) {
+            <ion-text color="danger" class="error-text">
+              {{ getFieldError('nit') }}
+            </ion-text>
+          }
+
+          <!-- Número de contrato -->
+          <ion-item lines="none" class="form-item">
+            <ion-icon name="document-text-outline" slot="start"></ion-icon>
+            <ion-input
+              formControlName="contract_number"
+              type="text"
+              label="Número de contrato"
+              labelPlacement="floating"
+              placeholder="Ej: CONT-2025-001"
+              [clearInput]="true"
+            ></ion-input>
+          </ion-item>
+          @if (getFieldError('contract_number')) {
+            <ion-text color="danger" class="error-text">
+              {{ getFieldError('contract_number') }}
+            </ion-text>
+          }
+
+          <!-- Mensaje de error general -->
+          @if (errorMessage()) {
+            <div class="message-container error">
+              <ion-icon name="alert-circle-outline"></ion-icon>
+              <span>{{ errorMessage() }}</span>
+            </div>
+          }
+
+          <!-- Mensaje de éxito -->
+          @if (successMessage()) {
+            <div class="message-container success">
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+              <span>{{ successMessage() }}</span>
+            </div>
+          }
+
+          <!-- Botón de verificar -->
+          <ion-button
+            type="submit"
+            expand="block"
+            class="verify-button"
+            [disabled]="isLoading() || form.invalid"
+          >
+            @if (isLoading()) {
+              <ion-spinner name="crescent"></ion-spinner>
+              <span>Verificando...</span>
+            } @else {
+              <span>Verificar contrato</span>
+            }
+          </ion-button>
+        </form>
+
+        <!-- Ayuda -->
+        <div class="help-text">
+          <p>
+            ¿No tienes estos datos? Contacta a tu administrador o escríbenos a
+            <a href="mailto:soporte@pymes360.com">soporte&#64;pymes360.com</a>
+          </p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>&copy; 2025 PYMES360. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,104 @@
+/**
+ * Products List Page Styles
+ */
+
+ion-segment {
+  --background: transparent;
+  
+  ion-segment-button {
+    --indicator-color: var(--ion-color-primary);
+    font-size: 12px;
+    min-height: 36px;
+  }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  h2 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+ion-item {
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 0;
+
+  .type-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--ion-color-light);
+    border-radius: 50%;
+    margin-right: 12px;
+
+    ion-icon {
+      font-size: 20px;
+    }
+  }
+
+  ion-label {
+    h2 {
+      font-weight: 600;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    p {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+
+      ion-chip {
+        height: 20px;
+        font-size: 10px;
+        margin: 0;
+      }
+
+      .category {
+        color: var(--ion-color-medium);
+      }
+    }
+  }
+
+  .product-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+
+    .price {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ion-color-success);
+    }
+
+    .commission {
+      font-size: 11px;
+      color: var(--ion-color-medium);
+    }
+  }
+}

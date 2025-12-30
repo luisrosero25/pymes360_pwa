@@ -1,0 +1,100 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/sales"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Productos</ion-title>
+  </ion-toolbar>
+
+  <!-- Barra de búsqueda -->
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar producto..."
+      [value]="searchText()"
+      (ionInput)="onSearch($event)"
+      debounce="300"
+    ></ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Segmento de filtro por tipo -->
+  <ion-toolbar>
+    <ion-segment [value]="selectedType()" (ionChange)="onTypeChange($event)">
+      <ion-segment-button value="ALL">
+        <ion-label>Todos ({{ products().length }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="SERVICE">
+        <ion-label>Servicios ({{ serviceCount() }})</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="PRODUCT">
+        <ion-label>Productos ({{ productCount() }})</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Pull to refresh -->
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Loading skeleton -->
+  @if (isLoading()) {
+    <ion-list>
+      @for (i of [1, 2, 3, 4, 5]; track i) {
+        <ion-item>
+          <ion-label>
+            <h2><ion-skeleton-text [animated]="true" style="width: 50%"></ion-skeleton-text></h2>
+            <p><ion-skeleton-text [animated]="true" style="width: 30%"></ion-skeleton-text></p>
+          </ion-label>
+          <ion-note slot="end">
+            <ion-skeleton-text [animated]="true" style="width: 60px"></ion-skeleton-text>
+          </ion-note>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  <!-- Lista de productos -->
+  @if (!isLoading()) {
+    @if (filteredProducts().length === 0) {
+      <div class="empty-state">
+        <ion-icon name="pricetag" size="large"></ion-icon>
+        <h2>No hay productos</h2>
+        <p>No se encontraron productos con los filtros aplicados</p>
+      </div>
+    } @else {
+      <ion-list>
+        @for (product of filteredProducts(); track product.id) {
+          <ion-item button (click)="viewProduct(product)" detail>
+            <div class="type-icon" slot="start">
+              <ion-icon 
+                [name]="getTypeIcon(product.product_type)" 
+                [color]="getTypeColor(product.product_type)"
+              ></ion-icon>
+            </div>
+            <ion-label>
+              <h2>{{ product.name }}</h2>
+              <p>
+                <ion-chip [color]="getTypeColor(product.product_type)" size="small">
+                  {{ product.product_type_display }}
+                </ion-chip>
+                @if (product.category) {
+                  <span class="category">{{ product.category }}</span>
+                }
+              </p>
+            </ion-label>
+            <div slot="end" class="product-price">
+              <span class="price">{{ formatCurrency(product.price) }}</span>
+              @if (product.commission_type !== 'NONE') {
+                <span class="commission">
+                  {{ product.commission_type_display }}: {{ product.commission_value }}%
+                </span>
+              }
+            </div>
+          </ion-item>
+        }
+      </ion-list>
+    }
+  }
+</ion-content>

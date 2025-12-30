@@ -1,0 +1,7 @@
+{
+  "name": "pymes360_pwa",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

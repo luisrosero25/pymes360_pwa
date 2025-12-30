@@ -1,0 +1,159 @@
+/**
+ * Sales Dashboard Page Styles
+ */
+
+.stats-grid {
+  padding: 16px;
+
+  ion-row {
+    margin-bottom: 0;
+  }
+
+  ion-col {
+    padding: 4px;
+  }
+}
+
+.stat-card {
+  margin: 0;
+  border-radius: 12px;
+  height: 100%;
+
+  ion-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.2);
+
+    ion-icon {
+      font-size: 22px;
+      color: white;
+    }
+  }
+
+  .stat-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+  }
+
+  &.primary {
+    background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+  }
+
+  &.success {
+    background: linear-gradient(135deg, var(--ion-color-success), var(--ion-color-success-shade));
+  }
+
+  &.warning {
+    background: linear-gradient(135deg, var(--ion-color-warning), var(--ion-color-warning-shade));
+  }
+
+  &.tertiary {
+    background: linear-gradient(135deg, var(--ion-color-tertiary), var(--ion-color-tertiary-shade));
+  }
+}
+
+.section-card {
+  margin: 0 16px 16px 16px;
+  border-radius: 12px;
+
+  ion-card-header {
+    padding-bottom: 8px;
+
+    ion-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      ion-icon {
+        font-size: 20px;
+        color: var(--ion-color-primary);
+      }
+    }
+  }
+
+  ion-card-content {
+    padding: 0;
+  }
+
+  ion-list {
+    padding: 0;
+  }
+
+  ion-item {
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 0;
+
+    ion-badge[slot="start"] {
+      min-width: 24px;
+      text-align: center;
+      margin-right: 12px;
+    }
+
+    ion-label {
+      h3 {
+        font-weight: 500;
+        font-size: 15px;
+        margin-bottom: 2px;
+      }
+
+      p {
+        font-size: 13px;
+        color: var(--ion-color-medium);
+      }
+    }
+
+    ion-note {
+      font-weight: 600;
+      color: var(--ion-color-success);
+    }
+
+    .seller-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+
+      .amount {
+        font-weight: 600;
+        color: var(--ion-color-success);
+        font-size: 15px;
+      }
+
+      .margin {
+        font-size: 12px;
+        color: var(--ion-color-medium);
+      }
+    }
+  }
+}
+
+ion-button {
+  --border-radius: 12px;
+  font-weight: 600;
+}
