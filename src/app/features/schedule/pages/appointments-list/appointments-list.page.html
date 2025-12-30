@@ -1,0 +1,145 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Agenda</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="loadAppointments($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Navegación de fecha -->
+  <div class="date-navigator">
+    <ion-button fill="clear" size="small" (click)="goToPreviousDay()">
+      <ion-icon name="chevron-back-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+    
+    <div class="date-display" (click)="goToToday()">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <span class="date-text">{{ formatDate(selectedDate()) }}</span>
+      @if (isToday()) {
+        <ion-badge color="primary">Hoy</ion-badge>
+      }
+    </div>
+    
+    <ion-button fill="clear" size="small" (click)="goToNextDay()">
+      <ion-icon name="chevron-forward-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </div>
+
+  <!-- Estadísticas rápidas -->
+  <div class="stats-row">
+    <div class="stat-item" (click)="selectedStatus.set('ALL')">
+      <span class="stat-value">{{ stats().total }}</span>
+      <span class="stat-label">Total</span>
+    </div>
+    <div class="stat-item" (click)="selectedStatus.set('PENDING')">
+      <span class="stat-value warning">{{ stats().pending }}</span>
+      <span class="stat-label">Pendientes</span>
+    </div>
+    <div class="stat-item" (click)="selectedStatus.set('CONFIRMED')">
+      <span class="stat-value success">{{ stats().confirmed }}</span>
+      <span class="stat-label">Confirmadas</span>
+    </div>
+    <div class="stat-item" (click)="selectedStatus.set('COMPLETED')">
+      <span class="stat-value primary">{{ stats().completed }}</span>
+      <span class="stat-label">Realizadas</span>
+    </div>
+  </div>
+
+  <!-- Buscador -->
+  <ion-searchbar
+    placeholder="Buscar por cliente, código..."
+    [debounce]="300"
+    (ionInput)="onSearchChange($event)"
+  ></ion-searchbar>
+
+  <!-- Filtro por estado -->
+  <ion-segment [value]="selectedStatus()" (ionChange)="onStatusChange($event)">
+    <ion-segment-button value="ALL">
+      <ion-label>Todas</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="PENDING">
+      <ion-label>Pendientes</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="CONFIRMED">
+      <ion-label>Confirmadas</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- Loading -->
+  @if (isLoading()) {
+    <ion-list>
+      @for (i of [1, 2, 3, 4]; track i) {
+        <ion-item>
+          <ion-label>
+            <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+            <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+          </ion-label>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="error-state">
+      <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+      <p>{{ error() }}</p>
+      <ion-button fill="outline" (click)="loadAppointments()">
+        Reintentar
+      </ion-button>
+    </div>
+  }
+
+  <!-- Lista vacía -->
+  @if (!isLoading() && !error() && filteredAppointments().length === 0) {
+    <div class="empty-state">
+      <ion-icon name="calendar-outline" color="medium"></ion-icon>
+      <h3>Sin citas</h3>
+      <p>No hay citas programadas para este día</p>
+      <ion-button fill="outline" (click)="goToCreate()">
+        <ion-icon name="add-outline" slot="start"></ion-icon>
+        Nueva Cita
+      </ion-button>
+    </div>
+  }
+
+  <!-- Lista de citas -->
+  @if (!isLoading() && !error() && filteredAppointments().length > 0) {
+    <ion-list lines="full" class="appointments-list">
+      @for (appointment of filteredAppointments(); track appointment.id) {
+        <ion-item button detail (click)="goToDetail(appointment)">
+          <div class="time-badge" slot="start">
+            <span class="time">{{ formatTime(appointment.start_time) }}</span>
+            <span class="duration">{{ appointment.duration_minutes }}min</span>
+          </div>
+          
+          <ion-label>
+            <h2>{{ appointment.customer_name }}</h2>
+            <p class="service-name">{{ appointment.service_name }}</p>
+            <p class="employee-name">
+              <ion-icon name="person-outline"></ion-icon>
+              {{ appointment.employee_name }}
+            </p>
+          </ion-label>
+          
+          <ion-badge slot="end" [color]="getStatusColor(appointment.status)">
+            {{ getStatusLabel(appointment.status) }}
+          </ion-badge>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  <!-- FAB para crear -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="goToCreate()">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

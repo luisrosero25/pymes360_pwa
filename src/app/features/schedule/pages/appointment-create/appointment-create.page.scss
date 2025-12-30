@@ -1,0 +1,255 @@
+/**
+ * Appointment Create Page Styles
+ */
+
+ion-card {
+  margin: 16px;
+  border-radius: 12px;
+
+  ion-card-header {
+    padding-bottom: 8px;
+
+    ion-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      ion-icon {
+        font-size: 20px;
+        color: var(--ion-color-primary);
+      }
+    }
+  }
+
+  ion-card-content {
+    ion-item {
+      --padding-start: 0;
+      --inner-padding-end: 0;
+      margin-bottom: 8px;
+    }
+  }
+}
+
+.loading-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  color: var(--ion-color-medium);
+
+  ion-spinner {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.service-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--ion-color-light);
+  border-radius: 8px;
+  margin-top: 12px;
+
+  .service-name {
+    font-weight: 500;
+  }
+
+  .service-price {
+    font-weight: 700;
+    color: var(--ion-color-success);
+  }
+}
+
+.date-selector {
+  margin-bottom: 16px;
+
+  ion-label {
+    display: block;
+    font-size: 13px;
+    color: var(--ion-color-medium);
+    margin-bottom: 8px;
+  }
+
+  ion-datetime-button {
+    width: 100%;
+
+    &::part(native) {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 12px;
+      background: var(--ion-color-light);
+      border-radius: 8px;
+    }
+  }
+}
+
+.duration-item {
+  --padding-start: 0;
+  margin-bottom: 16px;
+}
+
+.time-slots-section {
+  margin-top: 16px;
+
+  > ion-label {
+    display: block;
+    font-size: 13px;
+    color: var(--ion-color-medium);
+    margin-bottom: 12px;
+  }
+
+  .hint-text {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    text-align: center;
+    padding: 16px;
+  }
+
+  .work-hours {
+    font-size: 12px;
+    color: var(--ion-color-medium);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .no-availability {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px;
+    text-align: center;
+
+    ion-icon {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--ion-color-medium);
+    }
+  }
+}
+
+.time-slots-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  ion-chip {
+    margin: 0;
+    font-size: 13px;
+    --background: var(--ion-color-light);
+
+    &.selected {
+      --background: var(--ion-color-primary);
+      --color: white;
+    }
+
+    &.unavailable {
+      --background: var(--ion-color-light);
+      --color: var(--ion-color-medium);
+      opacity: 0.5;
+      text-decoration: line-through;
+    }
+  }
+}
+
+.selected-time-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--ion-color-success-tint);
+  border-radius: 8px;
+  color: var(--ion-color-success-shade);
+
+  ion-icon {
+    font-size: 20px;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+}
+
+.submit-section {
+  padding: 16px;
+  padding-bottom: 32px;
+
+  ion-button {
+    --border-radius: 12px;
+    font-weight: 600;
+    height: 52px;
+  }
+}
+
+ion-textarea {
+  --padding-start: 0;
+}
+
+ion-select {
+  width: 100%;
+}
+
+// Cliente
+.selected-customer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: var(--ion-color-primary-tint);
+  border-radius: 8px;
+  border-left: 4px solid var(--ion-color-primary);
+
+  .customer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      font-weight: 600;
+      color: var(--ion-color-primary-contrast);
+    }
+
+    span {
+      font-size: 13px;
+      color: var(--ion-color-primary-contrast);
+      opacity: 0.8;
+    }
+  }
+
+  ion-button {
+    --padding-start: 8px;
+    --padding-end: 8px;
+  }
+}
+
+.quick-customer {
+  margin-top: 16px;
+
+  ion-item {
+    --padding-start: 0;
+    --inner-padding-end: 0;
+    margin-bottom: 8px;
+  }
+}
+
+// Modal
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 16px;
+  color: var(--ion-color-medium);
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}

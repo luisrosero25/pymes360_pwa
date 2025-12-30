@@ -1,0 +1,166 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/schedule/appointments"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Cita</ion-title>
+    <ion-buttons slot="end">
+      @if (appointment() && ['PENDING', 'CONFIRMED'].includes(appointment()!.status)) {
+        <ion-button (click)="showActions()">
+          <ion-icon name="ellipsis-vertical-outline" slot="icon-only"></ion-icon>
+        </ion-button>
+      }
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Loading -->
+  @if (isLoading()) {
+    <ion-card>
+      <ion-card-header>
+        <ion-skeleton-text [animated]="true" style="width: 60%"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 40%"></ion-skeleton-text>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-skeleton-text [animated]="true" style="width: 100%"></ion-skeleton-text>
+        <ion-skeleton-text [animated]="true" style="width: 80%"></ion-skeleton-text>
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="error-state">
+      <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+      <p>{{ error() }}</p>
+      <ion-button fill="outline" (click)="loadAppointment(appointment()?.id!)">
+        Reintentar
+      </ion-button>
+    </div>
+  }
+
+  <!-- Contenido -->
+  @if (appointment(); as a) {
+    <!-- Header Card -->
+    <ion-card class="header-card">
+      <ion-card-content>
+        <div class="header-code">
+          <ion-icon name="calendar-outline"></ion-icon>
+          {{ a.code }}
+        </div>
+        <div class="header-date">
+          {{ formatDate(a.appointment_date) }}
+        </div>
+        <div class="header-time">
+          <ion-icon name="time-outline"></ion-icon>
+          {{ formatTime(a.start_time) }} - {{ formatTime(a.end_time) }}
+          <span class="duration">({{ a.duration_minutes }} min)</span>
+        </div>
+        <ion-badge [color]="getStatusColor(a.status)" class="status-badge">
+          {{ getStatusLabel(a.status) }}
+        </ion-badge>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Cliente -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person-outline"></ion-icon>
+          Cliente
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="customer-info">
+          <h2>{{ a.customer_name }}</h2>
+          
+          @if (a.customer_phone) {
+            <div class="contact-item" (click)="callCustomer()">
+              <ion-icon name="call-outline" color="primary"></ion-icon>
+              <span>{{ a.customer_phone }}</span>
+            </div>
+          }
+          
+          @if (a.customer_email) {
+            <div class="contact-item" (click)="emailCustomer()">
+              <ion-icon name="mail-outline" color="primary"></ion-icon>
+              <span>{{ a.customer_email }}</span>
+            </div>
+          }
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Servicio -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="pricetag-outline"></ion-icon>
+          Servicio
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="service-info">
+          <h3>{{ a.service_detail.name }}</h3>
+          <p class="service-code">{{ a.service_detail.code }}</p>
+          @if (a.service_detail.price) {
+            <p class="service-price">{{ formatCurrency(a.service_detail.price) }}</p>
+          }
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Empleado -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="person-outline"></ion-icon>
+          Asignado a
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="employee-name">{{ a.employee_name }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Notas -->
+    @if (a.notes) {
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>
+            <ion-icon name="document-text-outline"></ion-icon>
+            Observaciones
+          </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p class="notes-text">{{ a.notes }}</p>
+        </ion-card-content>
+      </ion-card>
+    }
+
+    <!-- Acciones rápidas para estados activos -->
+    @if (['PENDING', 'CONFIRMED'].includes(a.status)) {
+      <div class="action-buttons">
+        @if (a.status === 'PENDING') {
+          <ion-button expand="block" color="success" (click)="confirmAppointment()" [disabled]="isProcessing()">
+            <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+            Confirmar Cita
+          </ion-button>
+        }
+        
+        @if (a.status === 'CONFIRMED') {
+          <ion-button expand="block" color="primary" (click)="completeAppointment()" [disabled]="isProcessing()">
+            <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+            Marcar Realizada
+          </ion-button>
+        }
+
+        <ion-button expand="block" fill="outline" color="danger" (click)="cancelAppointment()" [disabled]="isProcessing()">
+          <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+          Cancelar Cita
+        </ion-button>
+      </div>
+    }
+  }
+</ion-content>

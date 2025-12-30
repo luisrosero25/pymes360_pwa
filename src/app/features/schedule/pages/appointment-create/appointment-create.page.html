@@ -1,0 +1,324 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/schedule/appointments"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nueva Cita</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <!-- Empleado -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="people-outline"></ion-icon>
+        Empleado
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @if (isLoadingEmployees()) {
+        <div class="loading-placeholder">
+          <ion-spinner name="crescent"></ion-spinner>
+          <span>Cargando empleados...</span>
+        </div>
+      } @else {
+        <ion-select
+          label="Selecciona empleado"
+          label-placement="floating"
+          placeholder="Elige un empleado"
+          [value]="selectedEmployee()"
+          (ionChange)="onEmployeeChange($event)"
+          interface="action-sheet"
+        >
+          @for (employee of employees(); track employee.id) {
+            <ion-select-option [value]="employee.id">
+              {{ employee.name || employee.username }}
+            </ion-select-option>
+          }
+        </ion-select>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Servicio -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="pricetag-outline"></ion-icon>
+        Servicio
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @if (isLoadingServices()) {
+        <div class="loading-placeholder">
+          <ion-spinner name="crescent"></ion-spinner>
+          <span>Cargando servicios...</span>
+        </div>
+      } @else {
+        <ion-select
+          label="Selecciona servicio"
+          label-placement="floating"
+          placeholder="Elige un servicio"
+          [value]="selectedService()"
+          (ionChange)="onServiceChange($event)"
+          interface="action-sheet"
+        >
+          @for (service of services(); track service.id) {
+            <ion-select-option [value]="service.id">
+              {{ service.name }} @if (service.price) { - {{ formatCurrency(service.price) }} }
+            </ion-select-option>
+          }
+        </ion-select>
+
+        @if (selectedServiceDetails(); as service) {
+          <div class="service-summary">
+            <span class="service-name">{{ service.name }}</span>
+            @if (service.price) {
+              <span class="service-price">{{ formatCurrency(service.price) }}</span>
+            }
+          </div>
+        }
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Fecha y Hora -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="calendar-outline"></ion-icon>
+        Fecha y Hora
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <!-- Selector de fecha -->
+      <div class="date-selector">
+        <ion-label>Fecha de la cita</ion-label>
+        <ion-datetime-button datetime="datePicker"></ion-datetime-button>
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime
+              id="datePicker"
+              presentation="date"
+              [value]="selectedDate()"
+              [min]="minDate"
+              (ionChange)="onDateChange($event)"
+              locale="es-CO"
+            ></ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </div>
+
+      <!-- Duración -->
+      <ion-item lines="none" class="duration-item">
+        <ion-input
+          label="Duración (minutos)"
+          label-placement="floating"
+          type="number"
+          [value]="durationMinutes()"
+          (ionInput)="durationMinutes.set(+$any($event).detail.value || 30)"
+          min="5"
+          max="480"
+        ></ion-input>
+      </ion-item>
+
+      <!-- Slots de tiempo -->
+      @if (selectedEmployee()) {
+        <div class="time-slots-section">
+          <ion-label>Horarios disponibles</ion-label>
+          
+          @if (isLoadingSlots()) {
+            <div class="loading-placeholder">
+              <ion-spinner name="crescent"></ion-spinner>
+              <span>Consultando disponibilidad...</span>
+            </div>
+          } @else if (!availability()) {
+            <p class="hint-text">Selecciona un empleado y fecha para ver disponibilidad</p>
+          } @else if (!availability()!.is_available) {
+            <div class="no-availability">
+              <ion-icon name="calendar-outline" color="warning"></ion-icon>
+              <p>El empleado no trabaja este día</p>
+            </div>
+          } @else if (availableSlots().length === 0) {
+            <div class="no-availability">
+              <ion-icon name="time-outline" color="warning"></ion-icon>
+              <p>No hay horarios disponibles</p>
+            </div>
+          } @else {
+            @if (availability()!.work_hours) {
+              <p class="work-hours">
+                Horario: {{ availability()!.work_hours!.start }} - {{ availability()!.work_hours!.end }}
+                @if (availability()!.work_hours!.break_start) {
+                  (Descanso: {{ availability()!.work_hours!.break_start }} - {{ availability()!.work_hours!.break_end }})
+                }
+              </p>
+            }
+            
+            <div class="time-slots-grid">
+              @for (slot of availability()!.slots; track slot.time) {
+                <ion-chip
+                  [color]="selectedTime() === slot.time ? 'primary' : (slot.available ? 'light' : 'medium')"
+                  [disabled]="!slot.available"
+                  (click)="onTimeSelect(slot)"
+                  [class.selected]="selectedTime() === slot.time"
+                  [class.unavailable]="!slot.available"
+                >
+                  {{ slot.time }}
+                </ion-chip>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (selectedTime()) {
+        <div class="selected-time-display">
+          <ion-icon name="checkmark-outline" color="success"></ion-icon>
+          <span>Hora seleccionada: <strong>{{ selectedTime() }}</strong></span>
+        </div>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Cliente -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="person-outline"></ion-icon>
+        Datos del Cliente
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      @if (selectedCustomer()) {
+        <div class="selected-customer">
+          <div class="customer-info">
+            <strong>{{ selectedCustomer()?.full_name }}</strong>
+            @if (selectedCustomer()?.phone) {
+              <span>{{ selectedCustomer()?.phone }}</span>
+            }
+          </div>
+          <ion-button fill="clear" size="small" color="danger" (click)="clearCustomer()">
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      } @else {
+        <ion-button expand="block" fill="outline" (click)="openCustomerModal()">
+          <ion-icon name="search" slot="start"></ion-icon>
+          Buscar Cliente
+        </ion-button>
+
+        <div class="quick-customer">
+          <ion-item lines="none">
+            <ion-input
+              label="Nombre del cliente *"
+              label-placement="floating"
+              placeholder="Nombre completo"
+              [value]="customerName()"
+              (ionInput)="customerName.set($any($event).detail.value || '')"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-input
+              label="Teléfono"
+              label-placement="floating"
+              type="tel"
+              placeholder="Número de contacto"
+              [value]="customerPhone()"
+              (ionInput)="customerPhone.set($any($event).detail.value || '')"
+            ></ion-input>
+          </ion-item>
+
+          <ion-item lines="none">
+            <ion-input
+              label="Email"
+              label-placement="floating"
+              type="email"
+              placeholder="Correo electrónico"
+              [value]="customerEmail()"
+              (ionInput)="customerEmail.set($any($event).detail.value || '')"
+            ></ion-input>
+          </ion-item>
+        </div>
+      }
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Notas -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="document-text-outline"></ion-icon>
+        Observaciones
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-textarea
+        label="Notas adicionales"
+        label-placement="floating"
+        placeholder="Requisitos especiales, preferencias del cliente..."
+        [value]="notes()"
+        (ionInput)="notes.set($any($event).detail.value || '')"
+        rows="3"
+        [autoGrow]="true"
+      ></ion-textarea>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Botón de crear -->
+  <div class="submit-section">
+    <ion-button
+      expand="block"
+      size="large"
+      [disabled]="!canSubmit()"
+      (click)="createAppointment()"
+    >
+      <ion-icon name="checkmark-outline" slot="start"></ion-icon>
+      Crear Cita
+    </ion-button>
+  </div>
+</ion-content>
+
+<!-- Modal Clientes -->
+<ion-modal [isOpen]="showCustomerModal()" (didDismiss)="showCustomerModal.set(false)">
+  <ng-template>
+    <ion-header>
+      <ion-toolbar>
+        <ion-title>Seleccionar Cliente</ion-title>
+        <ion-buttons slot="end">
+          <ion-button (click)="showCustomerModal.set(false)">
+            <ion-icon name="close" slot="icon-only"></ion-icon>
+          </ion-button>
+        </ion-buttons>
+      </ion-toolbar>
+      <ion-toolbar>
+        <ion-searchbar
+          placeholder="Buscar cliente..."
+          [value]="customerSearchText()"
+          (ionInput)="customerSearchText.set($any($event).detail.value || '')"
+        ></ion-searchbar>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        @for (customer of filteredCustomers(); track customer.id) {
+          <ion-item button (click)="selectCustomer(customer)">
+            <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+            <ion-label>
+              <h2>{{ customer.full_name }}</h2>
+              <p>{{ customer.phone || 'Sin teléfono' }}</p>
+            </ion-label>
+            <ion-note slot="end">
+              <ion-badge color="medium">{{ customer.visit_count }} visitas</ion-badge>
+            </ion-note>
+          </ion-item>
+        } @empty {
+          <div class="empty-state">
+            <p>No se encontraron clientes</p>
+          </div>
+        }
+      </ion-list>
+    </ion-content>
+  </ng-template>
+</ion-modal>

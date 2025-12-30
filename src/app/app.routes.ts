@@ -64,6 +64,15 @@ export const routes: Routes = [
     canActivate: [tenantGuard, authGuard],
   },
 
+  // Módulo de Agenda
+  {
+    path: 'schedule',
+    loadChildren: () => 
+      import('./features/schedule/schedule.routes')
+        .then(m => m.SCHEDULE_ROUTES),
+    canActivate: [tenantGuard, authGuard],
+  },
+
   // Wildcard - redirecciona a verificación
   {
     path: '**',
