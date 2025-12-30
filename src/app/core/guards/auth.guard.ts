@@ -34,7 +34,7 @@ export const noAuthGuard: CanActivateFn = async () => {
   await authService.initialize();
 
   if (authService.isAuthenticated()) {
-    router.navigate(['/dashboard']);
+    router.navigate(['/tabs/dashboard']);
     return false;
   }
 

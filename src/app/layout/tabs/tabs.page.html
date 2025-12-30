@@ -1,0 +1,78 @@
+<!-- Menú lateral -->
+<ion-menu contentId="main-content" menuId="main-menu" type="overlay">
+  <ion-header class="menu-header">
+    <ion-toolbar>
+      <div class="menu-header-content">
+        <div class="organization-info">
+          <div class="org-avatar">
+            <ion-icon name="business-outline"></ion-icon>
+          </div>
+          <div class="org-details">
+            <h3>{{ organizationName }}</h3>
+            <p>{{ userName }}</p>
+          </div>
+        </div>
+      </div>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content class="menu-content">
+    <ion-list lines="none" class="menu-list">
+      @for (item of menuItems; track item.url) {
+        <ion-menu-toggle autoHide="false">
+          <ion-item 
+            [routerLink]="item.url" 
+            routerLinkActive="active"
+            class="menu-item"
+            detail="false"
+          >
+            <ion-icon 
+              [name]="isActive(item.url) ? item.iconActive : item.icon" 
+              slot="start"
+              class="menu-icon"
+            ></ion-icon>
+            <ion-label>{{ item.title }}</ion-label>
+            <ion-icon name="chevron-forward-outline" slot="end" class="chevron-icon"></ion-icon>
+          </ion-item>
+        </ion-menu-toggle>
+      }
+    </ion-list>
+
+    <!-- Sección inferior del menú -->
+    <div class="menu-footer">
+      <ion-list lines="none">
+        <ion-menu-toggle autoHide="false">
+          <ion-item class="menu-item" detail="false" button (click)="logout()">
+            <ion-icon name="log-out-outline" slot="start" class="menu-icon logout-icon"></ion-icon>
+            <ion-label>Cerrar Sesión</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+    </div>
+  </ion-content>
+</ion-menu>
+
+<!-- Contenido principal con tabs -->
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="dashboard">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Inicio</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="sales">
+      <ion-icon name="cart-outline"></ion-icon>
+      <ion-label>Ventas</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="schedule">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <ion-label>Agenda</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile">
+      <ion-icon name="person-outline"></ion-icon>
+      <ion-label>Perfil</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

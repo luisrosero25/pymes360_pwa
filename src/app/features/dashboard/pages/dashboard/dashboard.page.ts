@@ -12,7 +12,6 @@ import {
   IonTitle,
   IonContent,
   IonButtons,
-  IonButton,
   IonIcon,
   IonMenuButton,
   IonCard,
@@ -36,6 +35,7 @@ import {
   statsChartOutline,
   settingsOutline,
   pricetagOutline,
+  menuOutline,
 } from 'ionicons/icons';
 
 import { AuthService } from '../../../auth/services/auth.service';
@@ -53,7 +53,6 @@ import { TenantService } from '../../../../core/services/tenant.service';
     IonTitle,
     IonContent,
     IonButtons,
-    IonButton,
     IonIcon,
     IonMenuButton,
     IonCard,
@@ -87,43 +86,43 @@ export class DashboardPage {
       title: 'Ventas',
       icon: 'cart-outline',
       color: 'primary',
-      route: '/sales',
+      route: '/tabs/sales',
       description: 'Registrar ventas',
-    },
-    {
-      title: 'Dashboard Ventas',
-      icon: 'stats-chart-outline',
-      color: 'secondary',
-      route: '/sales/dashboard',
-      description: 'Estadísticas de ventas',
-    },
-    {
-      title: 'Productos',
-      icon: 'pricetag-outline',
-      color: 'warning',
-      route: '/sales/products',
-      description: 'Catálogo de productos',
-    },
-    {
-      title: 'Clientes',
-      icon: 'people-outline',
-      color: 'tertiary',
-      route: '/sales/customers',
-      description: 'Gestión de clientes',
     },
     {
       title: 'Agenda',
       icon: 'calendar-outline',
       color: 'success',
-      route: '/schedule',
+      route: '/tabs/schedule',
       description: 'Citas y eventos',
     },
     {
-      title: 'Configuración',
-      icon: 'settings-outline',
+      title: 'Clientes',
+      icon: 'people-outline',
+      color: 'tertiary',
+      route: '/tabs/customers',
+      description: 'Gestión de clientes',
+    },
+    {
+      title: 'Productos',
+      icon: 'pricetag-outline',
+      color: 'warning',
+      route: '/tabs/products',
+      description: 'Catálogo de productos',
+    },
+    {
+      title: 'Reportes',
+      icon: 'stats-chart-outline',
+      color: 'secondary',
+      route: '/tabs/reports',
+      description: 'Estadísticas',
+    },
+    {
+      title: 'Mi Perfil',
+      icon: 'person-circle-outline',
       color: 'medium',
-      route: '/settings',
-      description: 'Ajustes del sistema',
+      route: '/tabs/profile',
+      description: 'Configuración',
     },
   ];
 
@@ -138,6 +137,7 @@ export class DashboardPage {
       statsChartOutline,
       settingsOutline,
       pricetagOutline,
+      menuOutline,
     });
   }
 

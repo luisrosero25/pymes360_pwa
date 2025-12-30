@@ -1,2 +1,227 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/**
+ * PYMES360 PWA - Ionic Theme Variables
+ * Based on Sash Bootstrap 5 Admin Template
+ * https://ionicframework.com/docs/theming/color-generator
+ */
+
+:root {
+  // =============================================================
+  // SASH THEME RGB VALUES
+  // =============================================================
+  --primary-rgb: 108, 95, 252;      // #6c5ffc - Sash Purple
+  --secondary-rgb: 5, 195, 251;     // #05c3fb - Sash Cyan
+  --success-rgb: 9, 173, 149;       // #09ad95 - Sash Teal
+  --warning-rgb: 247, 183, 49;      // #f7b731 - Sash Yellow
+  --danger-rgb: 232, 38, 70;        // #e82646 - Sash Red
+  --info-rgb: 17, 112, 228;         // #1170e4 - Sash Blue
+
+  // =============================================================
+  // PRIMARY - Sash Purple
+  // =============================================================
+  --ion-color-primary: #6c5ffc;
+  --ion-color-primary-rgb: 108, 95, 252;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #5f54de;
+  --ion-color-primary-tint: #7b6ffc;
+
+  // Primary opacity variants (Sash style)
+  --primary-01: rgba(108, 95, 252, 0.1);
+  --primary-02: rgba(108, 95, 252, 0.2);
+  --primary-03: rgba(108, 95, 252, 0.3);
+  --primary-04: rgba(108, 95, 252, 0.4);
+  --primary-05: rgba(108, 95, 252, 0.5);
+  --primary-06: rgba(108, 95, 252, 0.6);
+  --primary-07: rgba(108, 95, 252, 0.7);
+  --primary-08: rgba(108, 95, 252, 0.8);
+  --primary-09: rgba(108, 95, 252, 0.9);
+
+  // =============================================================
+  // SECONDARY - Sash Cyan
+  // =============================================================
+  --ion-color-secondary: #05c3fb;
+  --ion-color-secondary-rgb: 5, 195, 251;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #04acdd;
+  --ion-color-secondary-tint: #1ec9fc;
+
+  // =============================================================
+  // TERTIARY - Sash Info Blue
+  // =============================================================
+  --ion-color-tertiary: #1170e4;
+  --ion-color-tertiary-rgb: 17, 112, 228;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0e62c7;
+  --ion-color-tertiary-tint: #297fe9;
+
+  // =============================================================
+  // SUCCESS - Sash Teal
+  // =============================================================
+  --ion-color-success: #09ad95;
+  --ion-color-success-rgb: 9, 173, 149;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #089983;
+  --ion-color-success-tint: #22b49b;
+
+  // =============================================================
+  // WARNING - Sash Yellow
+  // =============================================================
+  --ion-color-warning: #f7b731;
+  --ion-color-warning-rgb: 247, 183, 49;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #d9a12b;
+  --ion-color-warning-tint: #f8c05b;
+
+  // =============================================================
+  // DANGER - Sash Red
+  // =============================================================
+  --ion-color-danger: #e82646;
+  --ion-color-danger-rgb: 232, 38, 70;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #cc213e;
+  --ion-color-danger-tint: #ea3c5e;
+
+  // =============================================================
+  // LIGHT
+  // =============================================================
+  --ion-color-light: #f6f6fb;
+  --ion-color-light-rgb: 246, 246, 251;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #d9d9dd;
+  --ion-color-light-tint: #f7f7fb;
+
+  // =============================================================
+  // MEDIUM - Sash Muted Text
+  // =============================================================
+  --ion-color-medium: #74829c;
+  --ion-color-medium-rgb: 116, 130, 156;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #667289;
+  --ion-color-medium-tint: #828fa6;
+
+  // =============================================================
+  // DARK - Sash Text Color
+  // =============================================================
+  --ion-color-dark: #282f53;
+  --ion-color-dark-rgb: 40, 47, 83;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #232949;
+  --ion-color-dark-tint: #3e4464;
+
+  // =============================================================
+  // SASH SPECIFIC ADDITIONAL COLORS
+  // =============================================================
+  
+  // Orange
+  --ion-color-orange: #fc7303;
+  --ion-color-orange-rgb: 252, 115, 3;
+  --ion-color-orange-contrast: #ffffff;
+  --ion-color-orange-contrast-rgb: 255, 255, 255;
+  --ion-color-orange-shade: #de6503;
+  --ion-color-orange-tint: #fc811c;
+
+  // Pink
+  --ion-color-pink: #ec82ef;
+  --ion-color-pink-rgb: 236, 130, 239;
+  --ion-color-pink-contrast: #000000;
+  --ion-color-pink-contrast-rgb: 0, 0, 0;
+  --ion-color-pink-shade: #cf72d2;
+  --ion-color-pink-tint: #ee8ff1;
+
+  // Teal
+  --ion-color-teal: #1caf9f;
+  --ion-color-teal-rgb: 28, 175, 159;
+  --ion-color-teal-contrast: #ffffff;
+  --ion-color-teal-contrast-rgb: 255, 255, 255;
+  --ion-color-teal-shade: #199a8c;
+  --ion-color-teal-tint: #33b7a9;
+
+  // Purple
+  --ion-color-purple: #8927ec;
+  --ion-color-purple-rgb: 137, 39, 236;
+  --ion-color-purple-contrast: #ffffff;
+  --ion-color-purple-contrast-rgb: 255, 255, 255;
+  --ion-color-purple-shade: #7822cf;
+  --ion-color-purple-tint: #953dee;
+}
+
+// =============================================================
+// iOS SPECIFIC STYLES
+// =============================================================
+.ios {
+  --ion-background-color: #f0f0f5;
+  --ion-background-color-rgb: 240, 240, 245;
+  
+  --ion-text-color: #282f53;
+  --ion-text-color-rgb: 40, 47, 83;
+  
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-border-color: #e9edf4;
+  
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+}
+
+// =============================================================
+// MATERIAL DESIGN SPECIFIC STYLES
+// =============================================================
+.md {
+  --ion-background-color: #f0f0f5;
+  --ion-background-color-rgb: 240, 240, 245;
+  
+  --ion-text-color: #282f53;
+  --ion-text-color-rgb: 40, 47, 83;
+  
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-border-color: #e9edf4;
+  
+  --ion-item-background: #ffffff;
+  --ion-card-background: #ffffff;
+}
+
+// =============================================================
+// REGISTER CUSTOM COLORS
+// =============================================================
+.ion-color-orange {
+  --ion-color-base: var(--ion-color-orange);
+  --ion-color-base-rgb: var(--ion-color-orange-rgb);
+  --ion-color-contrast: var(--ion-color-orange-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-orange-contrast-rgb);
+  --ion-color-shade: var(--ion-color-orange-shade);
+  --ion-color-tint: var(--ion-color-orange-tint);
+}
+
+.ion-color-pink {
+  --ion-color-base: var(--ion-color-pink);
+  --ion-color-base-rgb: var(--ion-color-pink-rgb);
+  --ion-color-contrast: var(--ion-color-pink-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-pink-contrast-rgb);
+  --ion-color-shade: var(--ion-color-pink-shade);
+  --ion-color-tint: var(--ion-color-pink-tint);
+}
+
+.ion-color-teal {
+  --ion-color-base: var(--ion-color-teal);
+  --ion-color-base-rgb: var(--ion-color-teal-rgb);
+  --ion-color-contrast: var(--ion-color-teal-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-teal-contrast-rgb);
+  --ion-color-shade: var(--ion-color-teal-shade);
+  --ion-color-tint: var(--ion-color-teal-tint);
+}
+
+.ion-color-purple {
+  --ion-color-base: var(--ion-color-purple);
+  --ion-color-base-rgb: var(--ion-color-purple-rgb);
+  --ion-color-contrast: var(--ion-color-purple-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-purple-contrast-rgb);
+  --ion-color-shade: var(--ion-color-purple-shade);
+  --ion-color-tint: var(--ion-color-purple-tint);
+}

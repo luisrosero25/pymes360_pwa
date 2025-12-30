@@ -13,7 +13,7 @@ import {
   IonTitle,
   IonContent,
   IonButtons,
-  IonBackButton,
+  IonMenuButton,
   IonButton,
   IonIcon,
   IonList,
@@ -40,6 +40,7 @@ import {
   filterOutline,
   chevronForwardOutline,
   chevronBackOutline,
+  menuOutline,
 } from 'ionicons/icons';
 import { ScheduleService } from '../../services/schedule.service';
 import {
@@ -62,7 +63,7 @@ import {
     IonTitle,
     IonContent,
     IonButtons,
-    IonBackButton,
+    IonMenuButton,
     IonButton,
     IonIcon,
     IonList,
@@ -136,6 +137,7 @@ export class AppointmentsListPage implements OnInit {
       filterOutline,
       chevronForwardOutline,
       chevronBackOutline,
+      menuOutline,
     });
   }
 

@@ -13,7 +13,7 @@ import {
   IonTitle,
   IonContent,
   IonButtons,
-  IonBackButton,
+  IonMenuButton,
   IonButton,
   IonIcon,
   IonSearchbar,
@@ -49,6 +49,7 @@ import {
   checkmark,
   trash,
   eye,
+  menuOutline,
 } from 'ionicons/icons';
 
 import { SalesService } from '../../services/sales.service';
@@ -67,7 +68,7 @@ import { Sale, PaymentMethod, PaymentMethodLabels, SaleFilters } from '../../mod
     IonTitle,
     IonContent,
     IonButtons,
-    IonBackButton,
+    IonMenuButton,
     IonButton,
     IonIcon,
     IonSearchbar,
@@ -127,6 +128,7 @@ export class SalesListPage implements OnInit {
       checkmark,
       trash,
       eye,
+      menuOutline,
     });
   }
 

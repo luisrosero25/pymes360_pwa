@@ -42,6 +42,7 @@
           },
           "configurations": {
             "production": {
+              "baseHref": "/pwa/",
               "budgets": [
                 {
                   "type": "initial",

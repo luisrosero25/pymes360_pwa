@@ -20,9 +20,10 @@ export const routes: Routes = [
   // Verificación de contrato (sin tenant configurado)
   {
     path: 'verify-contract',
-    loadComponent: () => 
-      import('./features/auth/pages/verify-contract/verify-contract.page')
-        .then(m => m.VerifyContractPage),
+    loadComponent: () =>
+      import('./features/auth/pages/verify-contract/verify-contract.page').then(
+        (m) => m.VerifyContractPage
+      ),
     canActivate: [noTenantGuard],
   },
 
@@ -38,39 +39,38 @@ export const routes: Routes = [
       },
       {
         path: 'login',
-        loadComponent: () => 
-          import('./features/auth/pages/login/login.page')
-            .then(m => m.LoginPage),
+        loadComponent: () =>
+          import('./features/auth/pages/login/login.page').then(
+            (m) => m.LoginPage
+          ),
         canActivate: [noAuthGuard],
       },
     ],
   },
 
-  // Dashboard (requiere autenticación)
+  // Tabs layout (requiere autenticación)
+  {
+    path: 'tabs',
+    loadChildren: () =>
+      import('./layout/tabs/tabs.routes').then((m) => m.TABS_ROUTES),
+    canActivate: [tenantGuard, authGuard],
+  },
+
+  // Rutas legacy - redireccionan a tabs
   {
     path: 'dashboard',
-    loadComponent: () => 
-      import('./features/dashboard/pages/dashboard/dashboard.page')
-        .then(m => m.DashboardPage),
-    canActivate: [tenantGuard, authGuard],
+    redirectTo: 'tabs/dashboard',
+    pathMatch: 'full',
   },
-
-  // Rutas futuras de módulos
   {
     path: 'sales',
-    loadChildren: () => 
-      import('./features/sales/sales.routes')
-        .then(m => m.SALES_ROUTES),
-    canActivate: [tenantGuard, authGuard],
+    redirectTo: 'tabs/sales',
+    pathMatch: 'prefix',
   },
-
-  // Módulo de Agenda
   {
     path: 'schedule',
-    loadChildren: () => 
-      import('./features/schedule/schedule.routes')
-        .then(m => m.SCHEDULE_ROUTES),
-    canActivate: [tenantGuard, authGuard],
+    redirectTo: 'tabs/schedule',
+    pathMatch: 'prefix',
   },
 
   // Wildcard - redirecciona a verificación

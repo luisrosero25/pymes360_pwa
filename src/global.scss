@@ -1,7 +1,7 @@
 /*
  * App Global CSS
  * ----------------------------------------------------------------------------
- * PYMES360 PWA - Estilos globales inspirados en Sash Bootstrap 5 Admin Template
+ * PYMES360 PWA - Estilos basados en Sash Bootstrap 5 Admin Template
  * ----------------------------------------------------------------------------
  */
 
@@ -22,94 +22,104 @@
 @import "@ionic/angular/css/flex-utils.css";
 
 /**
- * Ionic Dark Mode
- * -----------------------------------------------------
+ * Google Fonts - IBM Plex Sans (Sash default font)
  */
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-// @import '@ionic/angular/css/palettes/dark.system.css';
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap");
 
 /**
- * PYMES360 Custom Theme
- * Basado en Sash Bootstrap 5 Admin Template
+ * PYMES360 Custom Theme - Based on Sash Bootstrap 5
  * -----------------------------------------------------
  */
 
 :root {
-  // Primary Colors (Sash Purple)
-  --ion-color-primary: #6c5ffc;
-  --ion-color-primary-rgb: 108, 95, 252;
+  // Sash Theme Primary Colors
+  --primary-rgb: 108, 95, 252;
+  --secondary-rgb: 5, 195, 251;
+  --success-rgb: 9, 173, 149;
+  --warning-rgb: 247, 183, 49;
+  --danger-rgb: 232, 38, 70;
+  --info-rgb: 17, 112, 228;
+  --light-rgb: 246, 246, 251;
+  --dark-rgb: 52, 58, 64;
+  --orange-rgb: 252, 115, 3;
+  --pink-rgb: 236, 130, 239;
+  --teal-rgb: 28, 175, 159;
+  --purple-rgb: 137, 39, 236;
+  
+  // Ionic Primary Colors (Sash Purple)
+  --ion-color-primary: rgb(var(--primary-rgb));
+  --ion-color-primary-rgb: var(--primary-rgb);
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
   --ion-color-primary-shade: #5f54de;
   --ion-color-primary-tint: #7b6ffc;
 
-  // Secondary Colors
-  --ion-color-secondary: #3b82f6;
-  --ion-color-secondary-rgb: 59, 130, 246;
+  // Secondary Colors (Sash Cyan)
+  --ion-color-secondary: rgb(var(--secondary-rgb));
+  --ion-color-secondary-rgb: var(--secondary-rgb);
   --ion-color-secondary-contrast: #ffffff;
   --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #3472d8;
-  --ion-color-secondary-tint: #4f8ff7;
+  --ion-color-secondary-shade: #04acdd;
+  --ion-color-secondary-tint: #1ec9fc;
 
   // Tertiary Colors
-  --ion-color-tertiary: #6366f1;
-  --ion-color-tertiary-rgb: 99, 102, 241;
+  --ion-color-tertiary: rgb(var(--info-rgb));
+  --ion-color-tertiary-rgb: var(--info-rgb);
   --ion-color-tertiary-contrast: #ffffff;
   --ion-color-tertiary-contrast-rgb: 255, 255, 255;
-  --ion-color-tertiary-shade: #575ad4;
-  --ion-color-tertiary-tint: #7375f2;
+  --ion-color-tertiary-shade: #0e62c7;
+  --ion-color-tertiary-tint: #297fe9;
 
-  // Success
-  --ion-color-success: #10b981;
-  --ion-color-success-rgb: 16, 185, 129;
+  // Success (Sash Teal)
+  --ion-color-success: rgb(var(--success-rgb));
+  --ion-color-success-rgb: var(--success-rgb);
   --ion-color-success-contrast: #ffffff;
   --ion-color-success-contrast-rgb: 255, 255, 255;
-  --ion-color-success-shade: #0ea372;
-  --ion-color-success-tint: #28c08e;
+  --ion-color-success-shade: #089983;
+  --ion-color-success-tint: #22b49b;
 
-  // Warning
-  --ion-color-warning: #f59e0b;
-  --ion-color-warning-rgb: 245, 158, 11;
+  // Warning (Sash Yellow)
+  --ion-color-warning: rgb(var(--warning-rgb));
+  --ion-color-warning-rgb: var(--warning-rgb);
   --ion-color-warning-contrast: #000000;
   --ion-color-warning-contrast-rgb: 0, 0, 0;
-  --ion-color-warning-shade: #d88b0a;
-  --ion-color-warning-tint: #f6a823;
+  --ion-color-warning-shade: #d9a12b;
+  --ion-color-warning-tint: #f8c05b;
 
-  // Danger
-  --ion-color-danger: #ef4444;
-  --ion-color-danger-rgb: 239, 68, 68;
+  // Danger (Sash Red)
+  --ion-color-danger: rgb(var(--danger-rgb));
+  --ion-color-danger-rgb: var(--danger-rgb);
   --ion-color-danger-contrast: #ffffff;
   --ion-color-danger-contrast-rgb: 255, 255, 255;
-  --ion-color-danger-shade: #d23c3c;
-  --ion-color-danger-tint: #f15757;
+  --ion-color-danger-shade: #cc213e;
+  --ion-color-danger-tint: #ea3c5e;
 
   // Light
-  --ion-color-light: #f8f9fa;
-  --ion-color-light-rgb: 248, 249, 250;
+  --ion-color-light: rgb(var(--light-rgb));
+  --ion-color-light-rgb: var(--light-rgb);
   --ion-color-light-contrast: #000000;
   --ion-color-light-contrast-rgb: 0, 0, 0;
-  --ion-color-light-shade: #dadcdc;
-  --ion-color-light-tint: #f9fafb;
+  --ion-color-light-shade: #d9d9dd;
+  --ion-color-light-tint: #f7f7fb;
 
-  // Medium
-  --ion-color-medium: #6b7280;
-  --ion-color-medium-rgb: 107, 114, 128;
+  // Medium (Sash Gray)
+  --ion-color-medium: #74829c;
+  --ion-color-medium-rgb: 116, 130, 156;
   --ion-color-medium-contrast: #ffffff;
   --ion-color-medium-contrast-rgb: 255, 255, 255;
-  --ion-color-medium-shade: #5e6471;
-  --ion-color-medium-tint: #7a808d;
+  --ion-color-medium-shade: #667289;
+  --ion-color-medium-tint: #828fa6;
 
   // Dark
-  --ion-color-dark: #1f2937;
-  --ion-color-dark-rgb: 31, 41, 55;
+  --ion-color-dark: rgb(var(--dark-rgb));
+  --ion-color-dark-rgb: var(--dark-rgb);
   --ion-color-dark-contrast: #ffffff;
   --ion-color-dark-contrast-rgb: 255, 255, 255;
-  --ion-color-dark-shade: #1b2430;
-  --ion-color-dark-tint: #353e4b;
+  --ion-color-dark-shade: #2e3338;
+  --ion-color-dark-tint: #484e54;
 
-  // Background colors
-  --ion-background-color: #f0f0f5;
+  // Background colors (Sash style)
+  --ion-background-color: rgb(240, 240, 245);
   --ion-background-color-rgb: 240, 240, 245;
 
   // Item & Card backgrounds
@@ -118,127 +128,612 @@
 
   // Toolbar
   --ion-toolbar-background: #ffffff;
-  --ion-toolbar-color: var(--ion-color-dark);
+  --ion-toolbar-color: #282f53;
+  --ion-toolbar-border-color: #e9edf4;
+
+  // Sash specific variables
+  --sash-text-color: #282f53;
+  --sash-text-muted: #74829c;
+  --sash-border-color: #e9edf4;
+  --sash-shadow-color: rgba(168, 180, 208, 0.1);
 
   // Typography
-  --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --ion-font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 /**
- * Global Typography
+ * Global Typography - IBM Plex Sans
  */
 body {
   font-family: var(--ion-font-family);
+  font-weight: 400;
+  color: var(--sash-text-color);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
-  color: var(--ion-color-dark);
+  color: var(--sash-text-color);
+  margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.125rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: 0.875rem; }
+
+p {
+  color: var(--sash-text-muted);
+  line-height: 1.6;
 }
 
 /**
- * Card Enhancements
+ * Ionic Header/Toolbar - Sash Style
  */
-ion-card {
-  --background: var(--ion-card-background);
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+ion-header {
+  box-shadow: 0 0.0625rem 0.1875rem rgba(0, 0, 0, 0.08) !important;
+  
+  &::after {
+    display: none;
+  }
 }
 
-/**
- * Button Enhancements
- */
-ion-button {
-  --border-radius: 8px;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: 0.25px;
-}
-
-/**
- * Input Enhancements
- */
-ion-input, ion-textarea, ion-select {
-  --border-radius: 8px;
-}
-
-/**
- * Toolbar Enhancements
- */
 ion-toolbar {
-  --padding-start: 8px;
-  --padding-end: 8px;
+  --background: var(--ion-toolbar-background);
+  --color: var(--ion-toolbar-color);
+  --padding-start: 12px;
+  --padding-end: 12px;
+  --min-height: 56px;
+  --border-width: 0;
 }
 
 ion-title {
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+ion-back-button {
+  --color: var(--ion-color-primary);
+  --icon-font-size: 24px;
 }
 
 /**
- * List & Item Enhancements
+ * Cards - Sash Style
  */
+ion-card {
+  --background: var(--ion-card-background);
+  border-radius: 0.625rem;
+  box-shadow: 0 0.125rem 0.25rem var(--sash-shadow-color);
+  margin: 12px;
+  
+  &.custom-card {
+    margin: 0;
+    border-radius: 0.625rem;
+    box-shadow: 0 0.125rem 0.25rem var(--sash-shadow-color);
+  }
+}
+
+ion-card-header {
+  padding: 1rem 1rem 0;
+  
+  ion-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--sash-text-color);
+  }
+  
+  ion-card-subtitle {
+    font-size: 0.75rem;
+    color: var(--sash-text-muted);
+    margin-top: 0.25rem;
+  }
+}
+
+ion-card-content {
+  padding: 1rem;
+  font-size: 0.875rem;
+  color: var(--sash-text-muted);
+}
+
+/**
+ * Buttons - Sash Style
+ */
+ion-button {
+  --border-radius: 0.5rem;
+  --padding-start: 1rem;
+  --padding-end: 1rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-transform: none;
+  letter-spacing: 0;
+  height: 2.5rem;
+  
+  &.button-solid {
+    --box-shadow: none;
+  }
+  
+  &.button-outline {
+    --border-width: 1px;
+  }
+  
+  &.button-small {
+    height: 2rem;
+    font-size: 0.8125rem;
+    --padding-start: 0.75rem;
+    --padding-end: 0.75rem;
+  }
+  
+  &.button-large {
+    height: 3rem;
+    font-size: 1rem;
+    --padding-start: 1.5rem;
+    --padding-end: 1.5rem;
+  }
+}
+
+/**
+ * Form Controls - Sash Style
+ */
+ion-input, ion-textarea, ion-select {
+  --background: var(--ion-item-background);
+  --border-radius: 0.5rem;
+  --padding-start: 0.75rem;
+  --padding-end: 0.75rem;
+  font-size: 0.875rem;
+  
+  &.has-focus {
+    --border-color: var(--ion-color-primary);
+  }
+}
+
 ion-item {
-  --border-radius: 8px;
+  --background: var(--ion-item-background);
+  --border-color: var(--sash-border-color);
+  --border-radius: 0.5rem;
+  --padding-start: 0.75rem;
+  --padding-end: 0.75rem;
+  --inner-padding-end: 0;
+  font-size: 0.875rem;
+  
+  &::part(native) {
+    border-radius: 0.5rem;
+  }
+  
+  ion-label {
+    margin: 0.75rem 0;
+    
+    &.label-stacked {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--sash-text-muted);
+      margin-bottom: 0.25rem;
+    }
+  }
+}
+
+ion-list {
+  background: transparent;
+  padding: 0;
+  
+  ion-item {
+    margin-bottom: 0.5rem;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/**
+ * Badges - Sash Style
+ */
+ion-badge {
+  --border-radius: 0.25rem;
+  --padding-start: 0.5rem;
+  --padding-end: 0.5rem;
+  --padding-top: 0.25rem;
+  --padding-bottom: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/**
+ * Segments - Sash Style
+ */
+ion-segment {
+  --background: rgba(var(--primary-rgb), 0.1);
+  border-radius: 0.5rem;
+  padding: 0.25rem;
+}
+
+ion-segment-button {
+  --background: transparent;
+  --background-checked: var(--ion-color-primary);
+  --color: var(--sash-text-color);
+  --color-checked: #ffffff;
+  --border-radius: 0.375rem;
+  --indicator-color: transparent;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  min-height: 2rem;
+  text-transform: none;
+}
+
+/**
+ * Tabs - Sash Style (for bottom navigation)
+ */
+ion-tab-bar {
+  --background: var(--ion-card-background);
+  --border: 1px solid var(--sash-border-color);
+  height: 60px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+ion-tab-button {
+  --color: var(--sash-text-muted);
+  --color-selected: var(--ion-color-primary);
+  font-size: 0.6875rem;
+  
+  ion-icon {
+    font-size: 1.375rem;
+  }
+  
+  ion-label {
+    margin-top: 2px;
+  }
+}
+
+/**
+ * FAB - Sash Style
+ */
+ion-fab-button {
+  --background: var(--ion-color-primary);
+  --box-shadow: 0 0.25rem 0.5rem rgba(var(--primary-rgb), 0.35);
+  
+  &:hover {
+    --background: var(--ion-color-primary-shade);
+  }
+}
+
+/**
+ * Searchbar - Sash Style
+ */
+ion-searchbar {
+  --background: var(--ion-item-background);
+  --border-radius: 0.5rem;
+  --box-shadow: none;
+  --placeholder-color: var(--sash-text-muted);
+  --icon-color: var(--sash-text-muted);
+  padding: 0 !important;
+  height: 2.5rem;
+  
+  .searchbar-input-container {
+    border: 1px solid var(--sash-border-color);
+    border-radius: 0.5rem;
+  }
+}
+
+/**
+ * Refresher - Sash Style
+ */
+ion-refresher {
+  ion-refresher-content {
+    --color: var(--ion-color-primary);
+  }
+}
+
+/**
+ * Modal - Sash Style
+ */
+ion-modal {
+  --border-radius: 1rem 1rem 0 0;
+  --box-shadow: 0 -0.25rem 1rem rgba(0, 0, 0, 0.1);
+  
+  &.modal-default {
+    --border-radius: 1rem;
+  }
+  
+  ion-header {
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--sash-border-color);
+  }
+}
+
+/**
+ * Alert - Sash Style
+ */
+ion-alert {
+  --border-radius: 0.75rem;
+  
+  .alert-title {
+    font-weight: 600;
+    font-size: 1.125rem;
+    color: var(--sash-text-color);
+  }
+  
+  .alert-message {
+    color: var(--sash-text-muted);
+  }
+  
+  .alert-button {
+    font-weight: 500;
+  }
+}
+
+/**
+ * Toast - Sash Style
+ */
+ion-toast {
+  --border-radius: 0.5rem;
+  --box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.15);
+  font-size: 0.875rem;
+}
+
+/**
+ * Skeleton - Sash Style
+ */
+ion-skeleton-text {
+  --border-radius: 0.25rem;
+  --background: linear-gradient(90deg, rgba(var(--primary-rgb), 0.05) 25%, rgba(var(--primary-rgb), 0.1) 50%, rgba(var(--primary-rgb), 0.05) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/**
+ * Custom Utility Classes - Sash Style
+ */
+
+// Text Colors
+.text-primary { color: rgb(var(--primary-rgb)) !important; }
+.text-secondary { color: rgb(var(--secondary-rgb)) !important; }
+.text-success { color: rgb(var(--success-rgb)) !important; }
+.text-warning { color: rgb(var(--warning-rgb)) !important; }
+.text-danger { color: rgb(var(--danger-rgb)) !important; }
+.text-info { color: rgb(var(--info-rgb)) !important; }
+.text-muted { color: var(--sash-text-muted) !important; }
+.text-dark { color: var(--sash-text-color) !important; }
+
+// Background Colors
+.bg-primary { background-color: rgb(var(--primary-rgb)) !important; }
+.bg-primary-transparent { background-color: rgba(var(--primary-rgb), 0.1) !important; }
+.bg-secondary { background-color: rgb(var(--secondary-rgb)) !important; }
+.bg-secondary-transparent { background-color: rgba(var(--secondary-rgb), 0.1) !important; }
+.bg-success { background-color: rgb(var(--success-rgb)) !important; }
+.bg-success-transparent { background-color: rgba(var(--success-rgb), 0.1) !important; }
+.bg-warning { background-color: rgb(var(--warning-rgb)) !important; }
+.bg-warning-transparent { background-color: rgba(var(--warning-rgb), 0.1) !important; }
+.bg-danger { background-color: rgb(var(--danger-rgb)) !important; }
+.bg-danger-transparent { background-color: rgba(var(--danger-rgb), 0.1) !important; }
+.bg-info { background-color: rgb(var(--info-rgb)) !important; }
+.bg-info-transparent { background-color: rgba(var(--info-rgb), 0.1) !important; }
+.bg-light { background-color: rgb(var(--light-rgb)) !important; }
+.bg-white { background-color: #ffffff !important; }
+
+// Border Radius (Sash uses rem units)
+.rounded { border-radius: 0.5rem !important; }
+.rounded-sm { border-radius: 0.25rem !important; }
+.rounded-lg { border-radius: 0.75rem !important; }
+.rounded-xl { border-radius: 1rem !important; }
+.rounded-pill { border-radius: 50rem !important; }
+.rounded-circle { border-radius: 50% !important; }
+
+// Shadows (Sash style)
+.shadow-none { box-shadow: none !important; }
+.shadow-sm { box-shadow: 0 0.125rem 0.25rem var(--sash-shadow-color) !important; }
+.shadow { box-shadow: 0 0.25rem 0.5rem var(--sash-shadow-color) !important; }
+.shadow-lg { box-shadow: 0 0.5rem 1rem var(--sash-shadow-color) !important; }
+
+// Font Weights
+.fw-light { font-weight: 300 !important; }
+.fw-normal { font-weight: 400 !important; }
+.fw-medium { font-weight: 500 !important; }
+.fw-semibold { font-weight: 600 !important; }
+.fw-bold { font-weight: 700 !important; }
+
+// Font Sizes
+.fs-10 { font-size: 0.625rem !important; }
+.fs-11 { font-size: 0.6875rem !important; }
+.fs-12 { font-size: 0.75rem !important; }
+.fs-13 { font-size: 0.8125rem !important; }
+.fs-14 { font-size: 0.875rem !important; }
+.fs-15 { font-size: 0.9375rem !important; }
+.fs-16 { font-size: 1rem !important; }
+.fs-17 { font-size: 1.0625rem !important; }
+.fs-18 { font-size: 1.125rem !important; }
+.fs-20 { font-size: 1.25rem !important; }
+.fs-22 { font-size: 1.375rem !important; }
+.fs-24 { font-size: 1.5rem !important; }
+
+// Avatar sizes
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(var(--primary-rgb), 0.1);
+  color: rgb(var(--primary-rgb));
+  border-radius: 0.5rem;
+  
+  &.avatar-xs { width: 1.5rem; height: 1.5rem; font-size: 0.625rem; }
+  &.avatar-sm { width: 2rem; height: 2rem; font-size: 0.75rem; }
+  &.avatar-md { width: 2.5rem; height: 2.5rem; font-size: 0.875rem; }
+  &.avatar-lg { width: 3rem; height: 3rem; font-size: 1rem; }
+  &.avatar-xl { width: 4rem; height: 4rem; font-size: 1.25rem; }
+  &.avatar-xxl { width: 5rem; height: 5rem; font-size: 1.5rem; }
+  &.avatar-rounded { border-radius: 50%; }
+}
+
+// Sash-style stat cards
+.stat-card {
+  padding: 1.25rem;
+  border-radius: 0.625rem;
+  background: var(--ion-card-background);
+  box-shadow: 0 0.125rem 0.25rem var(--sash-shadow-color);
+  
+  .stat-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+  }
+  
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--sash-text-color);
+    margin: 0.5rem 0 0.25rem;
+  }
+  
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--sash-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .stat-change {
+    font-size: 0.75rem;
+    font-weight: 500;
+    
+    &.positive { color: rgb(var(--success-rgb)); }
+    &.negative { color: rgb(var(--danger-rgb)); }
+  }
+}
+
+// Sash-style list item
+.list-item-card {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: var(--ion-card-background);
+  border-radius: 0.625rem;
+  box-shadow: 0 0.125rem 0.25rem var(--sash-shadow-color);
+  margin-bottom: 0.75rem;
+  
+  .item-avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1rem;
+    flex-shrink: 0;
+  }
+  
+  .item-content {
+    flex: 1;
+    min-width: 0;
+    
+    .item-title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--sash-text-color);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .item-subtitle {
+      font-size: 0.75rem;
+      color: var(--sash-text-muted);
+      margin: 0.125rem 0 0;
+    }
+  }
+  
+  .item-end {
+    text-align: right;
+    margin-left: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+// Sash-style empty state
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  
+  .empty-icon {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: rgba(var(--primary-rgb), 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    
+    ion-icon {
+      font-size: 2.5rem;
+      color: rgb(var(--primary-rgb));
+    }
+  }
+  
+  .empty-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--sash-text-color);
+    margin: 0 0 0.5rem;
+  }
+  
+  .empty-description {
+    font-size: 0.875rem;
+    color: var(--sash-text-muted);
+    margin: 0 0 1.5rem;
+    max-width: 280px;
+  }
 }
 
 /**
  * Safe Area Support
  */
 ion-content {
-  --padding-top: env(safe-area-inset-top);
+  --padding-top: 0;
   --padding-bottom: env(safe-area-inset-bottom);
 }
 
 /**
- * Custom Utility Classes
+ * Page-specific content padding
  */
-.text-primary {
-  color: var(--ion-color-primary) !important;
+.page-content {
+  padding: 1rem;
 }
 
-.text-success {
-  color: var(--ion-color-success) !important;
+/**
+ * Custom scrollbar for webkit browsers
+ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
 
-.text-warning {
-  color: var(--ion-color-warning) !important;
+::-webkit-scrollbar-track {
+  background: rgba(var(--primary-rgb), 0.05);
 }
 
-.text-danger {
-  color: var(--ion-color-danger) !important;
-}
-
-.text-muted {
-  color: var(--ion-color-medium) !important;
-}
-
-.bg-primary {
-  background-color: var(--ion-color-primary) !important;
-}
-
-.bg-light {
-  background-color: var(--ion-color-light) !important;
-}
-
-.rounded {
-  border-radius: 8px !important;
-}
-
-.rounded-lg {
-  border-radius: 12px !important;
-}
-
-.shadow-sm {
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
-}
-
-.shadow {
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
-}
-
-.shadow-lg {
-  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1) !important;
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--primary-rgb), 0.2);
+  border-radius: 3px;
+  
+  &:hover {
+    background: rgba(var(--primary-rgb), 0.3);
+  }
 }

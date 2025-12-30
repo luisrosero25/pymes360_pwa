@@ -109,7 +109,7 @@ export class LoginPage implements OnInit {
     const result: LoginResult = await this.authService.login({ email, password });
 
     if (result.success) {
-      this.router.navigate(['/dashboard']);
+      this.router.navigate(['/tabs/dashboard'], { replaceUrl: true });
     } else {
       this.errorMessage.set(result.message || 'Error al iniciar sesión.');
     }

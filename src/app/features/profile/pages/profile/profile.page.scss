@@ -1,0 +1,143 @@
+/**
+ * Profile Page Styles
+ */
+
+.profile-card {
+  margin: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.125rem 0.5rem var(--sash-shadow-color);
+
+  ion-card-content {
+    padding: 1.5rem;
+  }
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, rgb(var(--primary-rgb)) 0%, rgba(var(--primary-rgb), 0.8) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  span {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+}
+
+.user-info {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--sash-text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--sash-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.organization-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(var(--primary-rgb), 0.1);
+  border-radius: 2rem;
+
+  ion-icon {
+    font-size: 1rem;
+    color: rgb(var(--primary-rgb));
+  }
+
+  span {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: rgb(var(--primary-rgb));
+  }
+}
+
+.options-section {
+  margin: 1.5rem 1rem;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--sash-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.75rem 0.5rem;
+}
+
+.options-list {
+  background: var(--ion-card-background);
+  border-radius: 0.75rem;
+  box-shadow: 0 0.125rem 0.25rem var(--sash-shadow-color);
+  padding: 0.25rem 0;
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 1rem;
+    --padding-end: 0.75rem;
+    --min-height: 3.25rem;
+    --detail-icon-color: var(--sash-text-muted);
+    --detail-icon-opacity: 0.5;
+
+    ion-icon[slot="start"] {
+      font-size: 1.25rem;
+      color: var(--sash-text-muted);
+      margin-right: 0.75rem;
+    }
+
+    ion-label {
+      font-size: 0.9375rem;
+      color: var(--sash-text-color);
+    }
+
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--sash-border-color);
+    }
+  }
+}
+
+.logout-section {
+  margin: 2rem 1rem;
+
+  ion-button {
+    --border-radius: 0.75rem;
+    --border-width: 1.5px;
+    height: 3rem;
+    font-weight: 500;
+  }
+}
+
+.app-version {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--sash-text-muted);
+  margin: 1.5rem 0 2rem;
+}
