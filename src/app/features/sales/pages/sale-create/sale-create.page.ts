@@ -62,6 +62,8 @@ import {
 interface CartItem extends SaleItemCreate {
   product?: Product;
   name: string;
+  description: string;
+  supply_cost_override?: number | null;
 }
 
 @Component({
@@ -215,8 +217,10 @@ export class SaleCreatePage implements OnInit {
         product_id: product.id,
         product: product,
         name: product.name,
+        description: product.name, // Descripción por defecto es el nombre
         quantity: 1,
         unit_price: product.price ? parseFloat(product.price) : 0,
+        supply_cost_override: null,
         order: this.cartItems().length,
       };
       this.cartItems.set([...this.cartItems(), newItem]);
@@ -261,6 +265,27 @@ export class SaleCreatePage implements OnInit {
     const price = parseFloat(value) || 0;
     const items = [...this.cartItems()];
     items[index].unit_price = price;
+    this.cartItems.set(items);
+  }
+
+  /**
+   * Actualiza la descripción de un item.
+   */
+  updateDescription(index: number, event: CustomEvent): void {
+    const value = event.detail.value || '';
+    const items = [...this.cartItems()];
+    items[index].description = value;
+    this.cartItems.set(items);
+  }
+
+  /**
+   * Actualiza el costo de insumos de un item.
+   */
+  updateSupplyCost(index: number, event: CustomEvent): void {
+    const value = event.detail.value;
+    const cost = value ? parseFloat(value) : null;
+    const items = [...this.cartItems()];
+    items[index].supply_cost_override = cost;
     this.cartItems.set(items);
   }
 
@@ -336,9 +361,10 @@ export class SaleCreatePage implements OnInit {
     // Preparar items
     const items: SaleItemCreate[] = this.cartItems().map((item, index) => ({
       product_id: item.product_id,
-      description: item.name,
+      description: item.description,
       quantity: item.quantity,
       unit_price: item.unit_price,
+      supply_cost_override: item.supply_cost_override,
       order: index,
     }));
 

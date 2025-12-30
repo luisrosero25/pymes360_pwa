@@ -51,45 +51,50 @@ ion-card {
 }
 
 .header-card {
-  background: linear-gradient(135deg, var(--ion-color-primary), var(--ion-color-primary-shade));
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
 
-  ion-card-header {
-    ion-card-subtitle {
-      color: rgba(255, 255, 255, 0.8);
+  ion-card-content {
+    padding: 20px;
+  }
 
-      ion-icon {
-        font-size: 16px;
-      }
-    }
+  .header-code {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    opacity: 0.9;
 
-    ion-card-title.amount {
-      font-size: 32px;
-      font-weight: 700;
+    ion-icon {
+      font-size: 16px;
     }
+  }
+
+  .header-amount {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
   }
 
   .sale-info {
     display: flex;
     gap: 16px;
-    margin-bottom: 12px;
+    flex-wrap: wrap;
 
-    .info-row {
+    .info-item {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 14px;
-      opacity: 0.9;
+      font-size: 13px;
+      opacity: 0.95;
 
       ion-icon {
-        font-size: 18px;
+        font-size: 16px;
       }
     }
-  }
-
-  ion-chip {
-    --background: rgba(255, 255, 255, 0.2);
-    --color: white;
   }
 }
 
@@ -99,40 +104,90 @@ ion-card {
   margin: 0;
 }
 
-.items-content {
-  padding: 0;
+.item-card {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--ion-color-light);
 
-  ion-list {
-    padding: 0;
+  &:last-child {
+    border-bottom: none;
   }
 
-  ion-item {
-    --padding-start: 0;
-    --padding-end: 0;
-    --inner-padding-end: 0;
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
 
-    ion-label {
-      h2 {
-        font-weight: 500;
-        font-size: 15px;
-        margin-bottom: 4px;
-      }
-
-      p {
-        font-size: 13px;
-        color: var(--ion-color-medium);
-
-        &.commission {
-          font-size: 12px;
-          color: var(--ion-color-warning-shade);
-        }
-      }
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ion-color-dark);
+      flex: 1;
     }
 
-    .item-subtotal {
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--ion-color-dark);
+    .item-total {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ion-color-primary);
+      margin-left: 12px;
+    }
+  }
+
+  .item-description {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding: 8px;
+    background: var(--ion-color-light);
+    border-radius: 8px;
+
+    ion-icon {
+      font-size: 16px;
+      color: var(--ion-color-medium);
+      flex-shrink: 0;
+    }
+
+    span {
+      font-size: 13px;
+      color: var(--ion-color-medium-shade);
+      font-style: italic;
+    }
+  }
+
+  .item-details {
+    font-size: 14px;
+    color: var(--ion-color-medium);
+    margin-bottom: 8px;
+  }
+
+  .item-supply-cost,
+  .item-commission {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    margin-top: 6px;
+
+    ion-icon {
+      font-size: 14px;
+    }
+  }
+
+  .item-supply-cost {
+    color: var(--ion-color-warning-shade);
+
+    ion-icon {
+      color: var(--ion-color-warning);
+    }
+  }
+
+  .item-commission {
+    color: var(--ion-color-tertiary-shade);
+
+    ion-icon {
+      color: var(--ion-color-tertiary);
     }
   }
 }

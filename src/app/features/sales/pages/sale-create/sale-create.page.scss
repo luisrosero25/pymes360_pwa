@@ -75,57 +75,101 @@ ion-card {
   margin-bottom: 16px;
   padding: 0;
 
-  ion-item {
+  .cart-item {
     --padding-start: 0;
     --inner-padding-end: 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--ion-color-light);
+    padding-bottom: 12px;
 
-    ion-label {
+    .item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+
       h3 {
         font-weight: 500;
         font-size: 15px;
-        margin-bottom: 4px;
+        margin: 0;
+      }
+    }
+
+    .item-controls {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+
+      .price-field,
+      .quantity-control {
+        flex: 1;
+
+        ion-label {
+          display: block;
+          font-size: 12px;
+          color: var(--ion-color-medium);
+          margin-bottom: 4px;
+        }
       }
 
       .item-price-input {
         display: flex;
         align-items: center;
         gap: 4px;
-        font-size: 14px;
-        color: var(--ion-color-medium);
+        border: 1px solid var(--ion-color-light);
+        border-radius: 8px;
+        padding: 8px 12px;
+
+        span {
+          font-size: 14px;
+          color: var(--ion-color-medium);
+        }
 
         .price-input {
-          width: 100px;
+          flex: 1;
           --padding-start: 0;
           --padding-end: 0;
+          font-size: 16px;
+          font-weight: 500;
+        }
+      }
+
+      .quantity-buttons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--ion-color-light);
+        border-radius: 8px;
+        padding: 4px;
+
+        .quantity {
+          min-width: 30px;
+          text-align: center;
+          font-weight: 500;
+          font-size: 16px;
+        }
+
+        ion-button {
+          --padding-start: 8px;
+          --padding-end: 8px;
+          margin: 0;
         }
       }
     }
 
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .item-subtotal {
+      text-align: right;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ion-color-primary);
+    }
 
-      .quantity-control {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        background: var(--ion-color-light);
-        border-radius: 8px;
-        padding: 2px;
-
-        .quantity {
-          min-width: 24px;
-          text-align: center;
-          font-weight: 600;
-        }
-
-        ion-button {
-          --padding-start: 4px;
-          --padding-end: 4px;
-          margin: 0;
-        }
-      }
+    ion-item {
+      --padding-start: 0;
+      --inner-padding-end: 0;
+      margin-bottom: 8px;
     }
   }
 }

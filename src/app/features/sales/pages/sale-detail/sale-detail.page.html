@@ -42,30 +42,28 @@
   @if (sale(); as s) {
     <!-- Header Card -->
     <ion-card class="header-card">
-      <ion-card-header>
-        <ion-card-subtitle>
+      <ion-card-content>
+        <div class="header-code">
           <ion-icon name="receipt"></ion-icon>
           {{ s.code }}
-        </ion-card-subtitle>
-        <ion-card-title class="amount">
+        </div>
+        <div class="header-amount">
           {{ formatCurrency(s.amount) }}
-        </ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
+        </div>
         <div class="sale-info">
-          <div class="info-row">
+          <div class="info-item">
             <ion-icon name="calendar"></ion-icon>
             <span>{{ s.sale_date }}</span>
           </div>
-          <div class="info-row">
+          <div class="info-item">
             <ion-icon name="time"></ion-icon>
             <span>{{ s.sale_time | slice:0:5 }}</span>
           </div>
+          <div class="info-item">
+            <ion-icon [name]="getPaymentIcon(s.payment_method)"></ion-icon>
+            <span>{{ s.payment_method_display }}</span>
+          </div>
         </div>
-        <ion-chip [color]="getPaymentColor(s.payment_method)">
-          <ion-icon [name]="getPaymentIcon(s.payment_method)"></ion-icon>
-          {{ s.payment_method_display }}
-        </ion-chip>
       </ion-card-content>
     </ion-card>
 
@@ -121,28 +119,40 @@
           Productos/Servicios ({{ s.items.length }})
         </ion-card-title>
       </ion-card-header>
-      <ion-card-content class="items-content">
-        <ion-list lines="full">
-          @for (item of s.items; track item.id) {
-            <ion-item>
-              <ion-label>
-                <h2>{{ item.product_detail?.name || item.description }}</h2>
-                <p>
-                  {{ item.quantity }} x {{ formatCurrency(item.unit_price) }}
-                </p>
-                @if (+item.commission_amount > 0) {
-                  <p class="commission">
-                    Comisión: {{ formatCurrency(item.commission_amount) }} 
-                    ({{ item.commission_percentage }}%)
-                  </p>
-                }
-              </ion-label>
-              <ion-note slot="end" class="item-subtotal">
-                {{ formatCurrency(item.subtotal) }}
-              </ion-note>
-            </ion-item>
-          }
-        </ion-list>
+      <ion-card-content>
+        @for (item of s.items; track item.id) {
+          <div class="item-card">
+            <div class="item-header">
+              <h3>{{ item.product_detail?.name }}</h3>
+              <span class="item-total">{{ formatCurrency(item.subtotal) }}</span>
+            </div>
+            
+            @if (item.description && item.description !== item.product_detail?.name) {
+              <div class="item-description">
+                <ion-icon name="document-text-outline"></ion-icon>
+                <span>{{ item.description }}</span>
+              </div>
+            }
+            
+            <div class="item-details">
+              <span>{{ item.quantity }} x {{ formatCurrency(item.unit_price) }}</span>
+            </div>
+            
+            @if (item.supply_cost_override && +item.supply_cost_override > 0) {
+              <div class="item-supply-cost">
+                <ion-icon name="cube-outline"></ion-icon>
+                <span>Costo de insumos: {{ formatCurrency(item.supply_cost_override) }}</span>
+              </div>
+            }
+            
+            @if (+item.commission_amount > 0) {
+              <div class="item-commission">
+                <ion-icon name="cash-outline"></ion-icon>
+                <span>Comisión: {{ formatCurrency(item.commission_amount) }} ({{ item.commission_percentage }}%)</span>
+              </div>
+            }
+          </div>
+        }
       </ion-card-content>
     </ion-card>
 
